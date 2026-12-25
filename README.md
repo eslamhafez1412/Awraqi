@@ -29,6 +29,12 @@
 
 ## ٢) الشاشات
 
+| أوراقي | الخدمات | تفاصيل الخدمة | الإعدادات |
+| --- | --- | --- | --- |
+| [![أوراقي](docs/screenshots/01-papers-ar.png)](docs/screenshots/01-papers-ar.png) | [![الخدمات](docs/screenshots/02-services-ar.png)](docs/screenshots/02-services-ar.png) | [![تفاصيل الخدمة](docs/screenshots/04-detail-ar.png)](docs/screenshots/04-detail-ar.png) | [![الإعدادات](docs/screenshots/07-settings-ar.png)](docs/screenshots/07-settings-ar.png) |
+
+الصور كلها في [docs/screenshots/](docs/screenshots/) — ١٣ صورة لـ0.2.7 (عربي/إنجليزي، نهاري/ليلي)، والصور القديمة من 0.2.3 محفوظة في `docs/screenshots/archive-0.2.3/`.
+
 | الشاشة | بتعمل إيه | إزاي توصلها |
 | --- | --- | --- |
 | **أوراقي** | أوراقك بالأيام الباقية، وورقة منتهية بتبان ببادج «منتهية» + عدد الأيام | أول تاب |
@@ -284,6 +290,12 @@ GNU GPL v3.0 — الكود مفتوح، والنسخ المشتقة بتفضل 
 Pick an Egyptian government service and get **the documents it needs, its fee, its duration, where to go, and the link to its official page**. Log your own papers with their expiry dates and the app counts the days left and reminds you a month ahead. Everything stays on the device: no account, no server, no internet permission.
 
 ## Screens
+
+| Papers | Services | Service detail | Settings |
+| --- | --- | --- | --- |
+| [![Papers](docs/screenshots/01-papers-ar.png)](docs/screenshots/01-papers-ar.png) | [![Services](docs/screenshots/02-services-ar.png)](docs/screenshots/02-services-ar.png) | [![Service detail](docs/screenshots/04-detail-ar.png)](docs/screenshots/04-detail-ar.png) | [![Settings](docs/screenshots/07-settings-ar.png)](docs/screenshots/07-settings-ar.png) |
+
+The full set is in [docs/screenshots/](docs/screenshots/): 13 images of 0.2.7 in Arabic and English, light and night; the older 0.2.3 JPGs are kept in `docs/screenshots/archive-0.2.3/`.
 
 | Screen | What it does |
 | --- | --- |

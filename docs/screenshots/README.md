@@ -25,3 +25,11 @@ Screenshots of 0.2.7, rendered by `RenderShotTest` in both directions and both t
 `archive-0.2.3/` فيه الصور الست القديمة (JPG) من 0.2.3، محفوظة زي ما هي.
 
 `archive-0.2.3/` keeps the six older JPG screenshots from 0.2.3, untouched.
+
+## حالة الصور — Status
+
+- `07-settings-ar.png` و`08-settings-en.png`: النسخة المصحّحة من صاحب المشروع (صف مفتاح الاستعادة ظاهر كامل، مش مقصوص على حدود الكارت).
+- `13-night-settings-ar.png`: لسه نسخة قديمة، مرسومة قبل ما صف مفتاح الاستعادة يتضاف لشاشة الإعدادات. محتاجة إعادة رسم من نفس المصدر.
+
+- `07-settings-ar.png` and `08-settings-en.png` are the corrected renders (the recovery-key row is fully inside the card).
+- `13-night-settings-ar.png` is still the earlier render, made before the recovery-key row was added to Settings, and needs re-rendering from the same source.
