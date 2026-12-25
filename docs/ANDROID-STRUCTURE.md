@@ -1,6 +1,6 @@
 # خريطة بناء الأندرويد — Android Project Structure
 
-الإصدار 0.2.5 (versionCode 9) · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
+الإصدار 0.2.6 (versionCode 10) · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
 
 **٢٦ ملف كود · ٢,٤٦٩ سطر.** الأرقام دي من `wc -l` على المصدر الفعلي، مش منقول من نسخة قديمة.
 
@@ -13,7 +13,7 @@ awraqi/
 ├── gradlew · gradlew.bat · gradle/wrapper/            Gradle Wrapper 8.9
 ├── build.gradle.kts · settings.gradle.kts · gradle.properties
 └── app/
-    ├── build.gradle.kts            versionName 0.2.5 · versionCode 9 · R8 مفعّل
+    ├── build.gradle.kts            versionName 0.2.6 · versionCode 10 · R8 مفعّل
     ├── proguard-rules.pro          ٥ قواعد keep لـR8
     └── src/
         ├── main/

@@ -1,13 +1,13 @@
 # شروط الاستخدام — Terms of Use
 
-الإصدار 0.2.5 · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
+الإصدار 0.2.6 · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
 جهة الاتصال: **eeslamhafez@gmail.com**
 
 ---
 
 ## عربي
 
-باستخدامك تطبيق «أوراقي» (الملف `Awraqi-0.2.5-release.apk`) أنت بتوافق على الشروط دي. لو مش موافق عليها، متثبّتش التطبيق أو امتنع عن استخدامه.
+باستخدامك تطبيق «أوراقي» (الملف `Awraqi-0.2.6-release.apk`) أنت بتوافق على الشروط دي. لو مش موافق عليها، متثبّتش التطبيق أو امتنع عن استخدامه.
 
 ### ١) الاستخدام الشخصي
 التطبيق للاستخدام الشخصي غير التجاري. مسموح لك تثبته وتستخدمه على أجهزتك، وتسجّل فيه أوراقك وأوراق أهل بيتك كسجلات شخصية عندك. ممنوع تبيعه أو تأجره أو توزّعه كمنتج مدفوع، وممنوع تستخدمه كخدمة للغير بمقابل من غير اتفاق كتابي مع المؤلف.
@@ -62,7 +62,7 @@
 
 ## English
 
-By using the Awraqi app (the file `Awraqi-0.2.5-release.apk`) you agree to these terms. If you do not agree, do not install or use the app.
+By using the Awraqi app (the file `Awraqi-0.2.6-release.apk`) you agree to these terms. If you do not agree, do not install or use the app.
 
 ### 1) Personal use
 The app is for personal, non-commercial use. You may install and use it on your own devices and record your own and your household's documents as personal entries. You may not sell, rent or redistribute it as a paid product, or use it to provide a paid service to others without a written agreement with the author.

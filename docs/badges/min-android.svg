@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="194" height="20" role="img" aria-label="min Android: 8.0 (API 26)">
-  <rect width="194" height="20" rx="3" fill="#555"/>
-  <rect x="110" width="84" height="20" rx="3" fill="#2f6f4f"/>
-  <rect x="110" width="4" height="20" fill="#2f6f4f"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="20" role="img" aria-label="min android: 26 (Android 8.0)">
+  <title>min android: 26 (Android 8.0)</title>
+  <rect width="201" height="20" rx="3" fill="#555"/>
+  <rect x="84" width="117" height="20" rx="3" fill="#01565d"/>
+  <rect x="84" width="4" height="20" fill="#01565d"/>
   <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="55" y="14" text-anchor="middle">min Android</text>
-    <text x="152" y="14" text-anchor="middle">8.0 (API 26)</text>
+    <text x="42" y="14" text-anchor="middle">min android</text>
+    <text x="142" y="14" text-anchor="middle">26 (Android 8.0)</text>
   </g>
 </svg>

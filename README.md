@@ -1,12 +1,12 @@
-# أوراقي — Awraqi 0.2.5
+# أوراقي — Awraqi 0.2.6
 
-![version](badges/version.svg) ![size](badges/size.svg) ![min android](badges/min-android.svg) ![license](badges/license.svg) ![no internet](badges/no-internet.svg) ![offline](badges/offline.svg)
+![version](badges/version.svg) ![size](badges/size.svg) ![min android](badges/min-android.svg) ![target android](badges/target-android.svg) ![license](badges/license.svg) ![no internet](badges/no-internet.svg) ![offline](badges/offline.svg)
 
 **تطبيق أندرويد عربي بجاوب على سؤال واحد: عايز أطلّع ورقة — محتاج إيه، وأدفع كام، وبتاخد قد إيه، وأروح فين؟ وكمان بيمتابع صلاحية أوراقك وينبهك قبل ما تنتهي.**
 
 An Arabic-first Android app that answers one question about Egyptian paperwork: *what do I need, what does it cost, how long does it take, where do I go* — and watches your own documents' expiry dates.
 
-**الإصدار 0.2.5** · versionCode 9 · APK **2,155,559 بايت** · `SHA-256 9953c995544170b5d5168129ef1a6bdcf1c8b1403df54f76c30c83d9b4183ce4` · أندرويد ٨.٠+
+**الإصدار 0.2.6** · versionCode 10 · APK **2,157,359 بايت** · `SHA-256 06045c3396b463bcb6edc041b2505c051aeb26a4aa1f188673b52aae8ea8ff90` · أندرويد ٨.٠+
 
 ---
 
@@ -25,7 +25,7 @@ An Arabic-first Android app that answers one question about Egyptian paperwork: 
 | [CHANGELOG.md](CHANGELOG.md) | سجل التغييرات |
 | [LICENSE](LICENSE) | GNU GPL v3.0 كامل |
 | [screenshots/](screenshots/) | ٦ صور من تليفون المستخدم (من 0.2.3) |
-| `Awraqi-0.2.5-release.apk` | ملف التثبيت |
+| `Awraqi-0.2.6-release.apk` | ملف التثبيت |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | بصمة الـAPK |
 
 ---
@@ -50,7 +50,14 @@ An Arabic-first Android app that answers one question about Egyptian paperwork: 
 | **الإعدادات** | اللغة · المظهر (فاتح/ليلي/حسب النظام) · التنبيهات · الخصوصية · عن التطبيق | تاب «الإعدادات» |
 | **أضف ورقة** | نوع + اسم + تاريخ الإصدار وتاريخ الانتهاء **من كالندر** (مفيش كتابة تاريخ بالإيد) | زرار «أضف ورقة» |
 
-## ٣) الجديد في 0.2.5
+## ٣) الجديد في 0.2.6
+
+- **نصوص العدّاد اتصلّحت:** «باقي ٠ يوم» اتشالت — ٠ يوم بقت **«تنتهي النهارده»**، ١ **«تنتهي بكرة»**، ٢ **«باقي يومين»**، ٣–١٠ **«باقي N أيام»**، ١١+ **«باقي N يوم»**.
+- **أيقونة إشعار مخصصة** (`ic_stat_awraqi`) بدل أيقونة التطبيق الملوّنة اللي كانت بتطلع مربع أبيض.
+- **جسم الإشعار** بقى «ينتهي في ٢٤ ديسمبر ٢٠٢٦» في سطرين بدل ثلاثة.
+- **دالة `daysText()` واحدة** لكل نصوص العدّاد في الشاشات والإشعارات، ومعاها `DaysTextTest`.
+
+## ٣-ب) اللي قبله — 0.2.5
 
 - **وضع ليلي** ببالِت مشتق من ألوان الهوية، بيتبع النظام أو اختيارك.
 - **مفتاح المظهر** في الإعدادات: فاتح · ليلي · حسب النظام (الافتراضي حسب النظام)، بيتحفظ وبيتطبق فورًا.
@@ -58,7 +65,7 @@ An Arabic-first Android app that answers one question about Egyptian paperwork: 
 - **الورقة المنتهية واضحة:** بادج «منتهية» + «منتهية من ٣٦٥ يوم».
 - **سهم الرجوع** في تفاصيل الخدمة بقى في اتجاه RTL الصح.
 - **خانة البحث** في الوضع الليلي بقى ليها خلفية وحدود واضحة.
-- **R8 مفعّل:** الـAPK نزل من **11,433,271** لـ**2,155,559** بايت.
+- **R8 مفعّل:** الـAPK نزل من **11,433,271** لـ**2,155,559** بايت (نسخة 0.2.5).
 
 ## ٤) الأذون — من الـAPK نفسه
 
@@ -92,7 +99,7 @@ An Arabic-first Android app that answers one question about Egyptian paperwork: 
 export ANDROID_HOME=/path/to/android-sdk
 export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ_KEY_PASS=***
 ./gradlew assembleRelease      # Gradle Wrapper 8.9، R8 مفعّل
-./gradlew testDebugUnitTest    # BootTest + AlertsStateTest + RenderShotTest
+./gradlew testDebugUnitTest    # BootTest + AlertsStateTest + DaysTextTest + RenderShotTest
 ```
 المتطلبات: JDK 17 · Android SDK 35 · Build-Tools 35.0.0. مفيش Gradle لازم يكون متثبت.
 
@@ -104,7 +111,7 @@ export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ
 
 1. **الـAPK المصغّر بـR8 متحقق منه هيكليًا بس** (الكلاسات الحرجة موجودة في الـDEX، الأصول والخطوط والموارد موجودة). **مفيش جهاز هنا**، فدورة «إضافة ورقة → قراءتها → تعديلها → حذفها → إعادة تشغيل» على نسخة R8 **لسه محتاجة تتجرب على تليفون**.
 2. **أشرطة النظام على أندرويد ١٥:** الألوان بقت deprecated والنظام بيفرض edge-to-edge؛ أيقونات الشريط بتتظبط، لكن لون الشريط نفسه ممكن مايتطبقش على ١٥+.
-3. **صور 0.2.5 من التليفون:** الست صور في الحزمة من 0.2.3 (قبل الوضع الليلي والكالندر).
+3. **صور من التليفون:** الست صور في الحزمة من 0.2.3 (قبل الوضع الليلي والكالندر)؛ محتاجة تتحدث من 0.2.6.
 4. **الوضع الليلي في شاشة البداية والصلاحيات:** بياخدوا ألوان الثيم، بس مش مصوّرين.
 5. **Lint:** ٠ أخطاء · ٢١ تحذير/ملاحظة، والتحذيرات الشكلية مسجّلة ومش متصلّحة.
 6. **مفيش نشر على أي متجر** — بطلب المستخدم.
@@ -135,7 +142,14 @@ Pick a service and you get the documents to bring, the fee, the duration, the pl
 | **Settings** | Language · Appearance (light/dark/system) · Alerts · Privacy · About | "Settings" tab |
 | **Add paper** | Type + label + issue and expiry dates **from a calendar** (no typed dates) | "Add paper" button |
 
-## 3) New in 0.2.5
+## 3) New in 0.2.6
+
+- **Countdown wording fixed:** "0 days left" is gone — 0 = **"expires today"**, 1 = **"expires tomorrow"**, 2 = **"2 days left"**, 3–10 **"N days left"**, 11+ **"N days"**.
+- **Dedicated notification icon** (`ic_stat_awraqi`) instead of the coloured launcher icon that rendered as a white square.
+- **Notification body** is now "expires on 24 December 2026" in two lines instead of three.
+- **One `daysText()` function** drives every countdown string in the UI and the notification, covered by `DaysTextTest`.
+
+## 3b) Previous — 0.2.5
 
 - **Dark mode** with a palette derived from the brand colours; follows the system or your choice.
 - **Appearance control** in Settings: Light · Dark · System (default System), persisted and applied instantly.
@@ -168,7 +182,7 @@ Six permissions: `POST_NOTIFICATIONS`, `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `REC
 export ANDROID_HOME=/path/to/android-sdk
 export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ_KEY_PASS=***
 ./gradlew assembleRelease      # Gradle Wrapper 8.9, R8 on
-./gradlew testDebugUnitTest    # BootTest + AlertsStateTest + RenderShotTest
+./gradlew testDebugUnitTest    # BootTest + AlertsStateTest + DaysTextTest + RenderShotTest
 ```
 Requires JDK 17, Android SDK 35, Build-Tools 35.0.0. No local Gradle needed.
 
@@ -180,7 +194,7 @@ Requires JDK 17, Android SDK 35, Build-Tools 35.0.0. No local Gradle needed.
 
 1. **The R8-shrunk APK is verified structurally only** (critical classes present in the DEX; assets, fonts and resources present). **There is no device here**, so the create → read → edit → delete → restart cycle on the shrunk build still needs a real phone.
 2. **System bars on Android 15:** the colour APIs are deprecated and the system enforces edge-to-edge; bar icons follow the theme, but the bar colour may not apply on 15+.
-3. **0.2.5 screenshots:** the six images are from 0.2.3 (before dark mode and the calendar).
+3. **Screenshots:** the six images are from 0.2.3 (before dark mode and the calendar); they still need re-shooting on 0.2.6.
 4. **Dark mode on the splash and disclosure screens:** they follow the theme colours but are not captured.
 5. **Lint:** 0 errors · 21 warnings/information, cosmetic ones logged and not fixed.
 6. **No store publishing** — at the user's request.

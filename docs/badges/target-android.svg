@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="20" role="img" aria-label="target android: 35 (Android 15)">
+  <title>target android: 35 (Android 15)</title>
+  <rect width="215" height="20" rx="3" fill="#555"/>
+  <rect x="104" width="111" height="20" rx="3" fill="#01565d"/>
+  <rect x="104" width="4" height="20" fill="#01565d"/>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="52" y="14" text-anchor="middle">target android</text>
+    <text x="159" y="14" text-anchor="middle">35 (Android 15)</text>
+  </g>
+</svg>

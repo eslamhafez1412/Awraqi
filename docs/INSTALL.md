@@ -8,7 +8,7 @@
 - الجهاز مش لازم يكون متصل بالإنترنت — التطبيق شغال أوفلاين بالكامل.
 
 ### التثبيت من ملف APK
-1. نزّل `Awraqi-0.2.5-release.apk` على التليفون.
+1. نزّل `Awraqi-0.2.6-release.apk` على التليفون.
 2. افتح الملف من مدير الملفات أو من إشعار التنزيل.
 3. لو النظام سأل: اسمح بـ**«تثبيت من مصدر غير معروف»** للتطبيق اللي بتفتح منه الملف (مدير الملفات أو المتصفح). ده إعداد أمان عادي لأي تطبيق مش من المتجر.
 4. اضغط **تثبيت** ثم **فتح**.
@@ -39,7 +39,7 @@
 - Android **8.0 (API 26)** or newer, ~12 MB of space. No internet needed.
 
 ### Install from APK
-1. Download `Awraqi-0.2.5-release.apk` to the phone.
+1. Download `Awraqi-0.2.6-release.apk` to the phone.
 2. Open the file from your file manager or the download notification.
 3. If prompted, allow **"Install unknown apps"** for the app you opened it from (file manager or browser).
 4. Tap **Install**, then **Open**.

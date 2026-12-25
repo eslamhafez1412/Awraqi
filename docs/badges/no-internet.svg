@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="138" height="20" role="img" aria-label="internet permission: none">
-  <rect width="138" height="20" rx="3" fill="#555"/>
-  <rect x="110" width="28" height="20" rx="3" fill="#a9491f"/>
-  <rect x="110" width="4" height="20" fill="#a9491f"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="20" role="img" aria-label="network: no INTERNET permission">
+  <title>network: no INTERNET permission</title>
+  <rect width="215" height="20" rx="3" fill="#555"/>
+  <rect x="58" width="157" height="20" rx="3" fill="#01565d"/>
+  <rect x="58" width="4" height="20" fill="#01565d"/>
   <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="55" y="14" text-anchor="middle">internet permission</text>
-    <text x="124" y="14" text-anchor="middle">none</text>
+    <text x="29" y="14" text-anchor="middle">network</text>
+    <text x="136" y="14" text-anchor="middle">no INTERNET permission</text>
   </g>
 </svg>
