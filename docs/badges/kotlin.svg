@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="20" role="img" aria-label="Kotlin: 2.0">
+  <title>Kotlin: 2.0</title>
+  <rect width="82" height="20" rx="3" fill="#555"/>
+  <rect x="51" width="31" height="20" rx="3" fill="#7F52FF"/>
+  <rect x="51" width="4" height="20" fill="#7F52FF"/>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="25" y="14" text-anchor="middle">Kotlin</text>
+    <text x="66" y="14" text-anchor="middle">2.0</text>
+  </g>
+</svg>

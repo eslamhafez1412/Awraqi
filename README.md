@@ -1,10 +1,23 @@
-# أوراقي — Awraqi 0.2.6
+# أوراقي — Awraqi
 
-![version](badges/version.svg) ![size](badges/size.svg) ![min android](badges/min-android.svg) ![target android](badges/target-android.svg) ![license](badges/license.svg) ![no internet](badges/no-internet.svg) ![offline](badges/offline.svg)
+**Papers & Expiry Tracker · متتبع الأوراق والمواعيد**
 
-**تطبيق أندرويد عربي بجاوب على سؤال واحد: عايز أطلّع ورقة — محتاج إيه، وأدفع كام، وبتاخد قد إيه، وأروح فين؟ وكمان بيمتابع صلاحية أوراقك وينبهك قبل ما تنتهي.**
+![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![release](docs/badges/release.svg)
 
-An Arabic-first Android app that answers one question about Egyptian paperwork: *what do I need, what does it cost, how long does it take, where do I go* — and watches your own documents' expiry dates.
+**Local-first Android app for your government papers — 44 services, no account, no server, no INTERNET permission.**
+**تطبيق أوراقي لأوراقك الحكومية — ٤٤ خدمة، بدون حساب، بدون خادم، وبدون صلاحية إنترنت.**
+
+[English](#english) · [العربية](#عربي)
+
+<img src="docs/store/feature-graphic-1024x500.png" alt="Awraqi — أوراقي" width="100%">
+
+| | |
+| --- | --- |
+| **Developer / المطوّر** | **Eslam Hafez** |
+| **Package / معرّف الحزمة** | `com.eslam.awraqi` |
+| **Platform / المنصة** | Android 8.0+ (API 26+) |
+| **Internet / الإنترنت** | None — no `INTERNET` permission / لا توجد صلاحية إنترنت أصلًا |
+| **License / الترخيص** | [GNU GPL v3 (GPL-3.0)](LICENSE) |
 
 **الإصدار 0.2.6** · versionCode 10 · APK **2,157,359 بايت** · `SHA-256 06045c3396b463bcb6edc041b2505c051aeb26a4aa1f188673b52aae8ea8ff90` · أندرويد ٨.٠+
 
@@ -15,18 +28,18 @@ An Arabic-first Android app that answers one question about Egyptian paperwork: 
 | الملف | إيه فيه |
 | --- | --- |
 | [README.md](README.md) | الملف ده |
-| [ANDROID-STRUCTURE.md](ANDROID-STRUCTURE.md) | شجرة المشروع الحقيقية، أسطر كل ملف، وتدفّق البيانات والتنبيهات والتخزين |
-| [ROADMAP.md](ROADMAP.md) | الخطة وحالة كل مرحلة |
-| [INSTALL.md](INSTALL.md) | التثبيت والتحديث والأذون والإزالة |
-| [TERMS.md](TERMS.md) | شروط الاستخدام (فيها سلامة الأطفال) |
-| [PRIVACY.md](PRIVACY.md) · [PRIVACY.html](PRIVACY.html) | سياسة الخصوصية |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | مدونة سلوك المساهمين |
-| [CHILD_SAFETY.md](CHILD_SAFETY.md) | سلامة الأطفال وعدم الاستغلال |
-| [CHANGELOG.md](CHANGELOG.md) | سجل التغييرات |
+| [ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md) | شجرة المشروع الحقيقية، أسطر كل ملف، وتدفّق البيانات والتنبيهات والتخزين |
+| [ROADMAP.md](docs/ROADMAP.md) | الخطة وحالة كل مرحلة |
+| [INSTALL.md](docs/INSTALL.md) | التثبيت والتحديث والأذون والإزالة |
+| [TERMS.md](docs/TERMS.md) | شروط الاستخدام (فيها سلامة الأطفال) |
+| [PRIVACY.md](docs/PRIVACY.md) · [PRIVACY.html](docs/PRIVACY.html) | سياسة الخصوصية |
+| [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) | مدونة سلوك المساهمين |
+| [CHILD_SAFETY.md](docs/CHILD_SAFETY.md) | سلامة الأطفال وعدم الاستغلال |
+| [CHANGELOG.md](docs/CHANGELOG.md) | سجل التغييرات |
 | [LICENSE](LICENSE) | GNU GPL v3.0 كامل |
-| [screenshots/](screenshots/) | ٦ صور من تليفون المستخدم (من 0.2.3) |
-| `Awraqi-0.2.6-release.apk` | ملف التثبيت |
-| [SHA256SUMS.txt](SHA256SUMS.txt) | بصمة الـAPK |
+| [screenshots/](docs/screenshots/) | ٦ صور من تليفون المستخدم (من 0.2.3) |
+| [Releases](https://github.com/eslamhafez1412/awraqi/releases) | ملف الـAPK بيتنزّل من هنا (مفيش APK في المستودع نفسه) |
+| [SHA256SUMS.txt](docs/SHA256SUMS.txt) | بصمة الـAPK |
 
 ---
 
@@ -109,7 +122,7 @@ export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ
 
 ## ٨) اللي لسه ناقص (بصراحة)
 
-1. **الـAPK المصغّر بـR8 متحقق منه هيكليًا بس** (الكلاسات الحرجة موجودة في الـDEX، الأصول والخطوط والموارد موجودة). **مفيش جهاز هنا**، فدورة «إضافة ورقة → قراءتها → تعديلها → حذفها → إعادة تشغيل» على نسخة R8 **لسه محتاجة تتجرب على تليفون**.
+1. **التجربة على جهاز:** **0.2.5 اتجربت فعليًا على تليفون المستخدم** — إضافة ورقة، قفل وفتح التطبيق، تعديل وحذف، والإشعار ظهر. **0.2.6 هي نفس الكود + إصلاحات الإشعارات (نص العدّاد، أيقونة الإشعار، جسم الإشعار) ولسه ما عدّتش نفس الجولة على جهاز** — متحقق منها بالبناء والتوقيع والاختبارات والرسم.
 2. **أشرطة النظام على أندرويد ١٥:** الألوان بقت deprecated والنظام بيفرض edge-to-edge؛ أيقونات الشريط بتتظبط، لكن لون الشريط نفسه ممكن مايتطبقش على ١٥+.
 3. **صور من التليفون:** الست صور في الحزمة من 0.2.3 (قبل الوضع الليلي والكالندر)؛ محتاجة تتحدث من 0.2.6.
 4. **الوضع الليلي في شاشة البداية والصلاحيات:** بياخدوا ألوان الثيم، بس مش مصوّرين.
@@ -118,7 +131,13 @@ export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ
 
 ## ٩) الترخيص
 
-**GNU GPL v3.0** — الكود مفتوح والمصدر متاح، وأي عمل مشتق موزّع يفضل بنفس الرخصة ويذكر المصدر. © 2026 Eslam Hafez. النص الكامل في [LICENSE](LICENSE). بيانات الخدمات من مصادر حكومية منشورة ومذكورة جوه التطبيق.
+**GNU General Public License v3.0 (GPL-3.0)** — الكود مفتوح والمصدر متاح، وأي عمل مشتق موزّع يفضل بنفس الرخصة ويذكر المصدر.
+
+**Copyright (C) 2026 Eslam Hafez — أوراقي (Awraqi)**
+
+النص الكامل للرخصة: [LICENSE](LICENSE) · الشرح بالعربي: [docs/LICENSE-AR.md](docs/LICENSE-AR.md)
+
+بيانات الخدمات من مصادر حكومية منشورة ومذكورة جوه التطبيق.
 
 **Designed by Eslam Hafez**
 
@@ -192,7 +211,7 @@ Requires JDK 17, Android SDK 35, Build-Tools 35.0.0. No local Gradle needed.
 
 ## 8) What is still open (plainly)
 
-1. **The R8-shrunk APK is verified structurally only** (critical classes present in the DEX; assets, fonts and resources present). **There is no device here**, so the create → read → edit → delete → restart cycle on the shrunk build still needs a real phone.
+1. **Device testing:** **0.2.5 was verified on the user's phone** — a paper was added, the app closed and reopened, the paper edited and deleted, and the notification fired. **0.2.6 is the same code plus the notification fixes (countdown wording, notification icon, notification body) and has not been through that device pass yet** — it is verified by build, signature, tests and renders.
 2. **System bars on Android 15:** the colour APIs are deprecated and the system enforces edge-to-edge; bar icons follow the theme, but the bar colour may not apply on 15+.
 3. **Screenshots:** the six images are from 0.2.3 (before dark mode and the calendar); they still need re-shooting on 0.2.6.
 4. **Dark mode on the splash and disclosure screens:** they follow the theme colours but are not captured.
@@ -201,6 +220,12 @@ Requires JDK 17, Android SDK 35, Build-Tools 35.0.0. No local Gradle needed.
 
 ## 9) Licence
 
-**GNU GPL v3.0** — open source, source available, distributed derivatives stay under the same licence with attribution. © 2026 Eslam Hafez. Full text in [LICENSE](LICENSE). Service data is compiled from published government sources cited in the app.
+**GNU General Public License v3.0 (GPL-3.0)** — open source, source available, distributed derivatives stay under the same licence with attribution.
+
+**Copyright (C) 2026 Eslam Hafez — Awraqi (أوراقي)**
+
+Full text: [LICENSE](LICENSE) · Arabic explanation: [docs/LICENSE-AR.md](docs/LICENSE-AR.md)
+
+Service data is compiled from published government sources cited in the app.
 
 **Designed by Eslam Hafez**
