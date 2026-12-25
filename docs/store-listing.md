@@ -5,7 +5,7 @@ Package: `com.eslam.awraqi`
 License: GNU GPL v3  
 Privacy Policy: https://github.com/eslamhafez1412/Awraqi/blob/main/docs/PRIVACY.md  
 Privacy contact: eeslamhafez@gmail.com  
-Version: 0.2.6 (versionCode 10)
+Version: 0.2.7 (versionCode 11)
 
 > **ملاحظة عن رابط الخصوصية:** الرابط اللي فوق هو نص سياسة **تطبيق الأندرويد** وهو عام ويفتح من غير تسجيل دخول. صفحة `https://awraqi-35n.pages.dev/privacy` بتاعة **نسخة الويب** (بتتكلم عن `localStorage`)، فمتحطهاش في الـConsole. الأفضل تنشر `docs/PRIVACY.html` على GitHub Pages وتحط رابطه.
 
@@ -85,11 +85,11 @@ Awraqi is open source under GNU GPL v3, and it is free.
 | Does the app use ads? | No |
 | Data types to select | NONE for all data types |
 
-Consistency check: `aapt2 dump permissions` on the built 0.2.6 APK lists six permissions and **no `android.permission.INTERNET`**; there are no ads or analytics SDKs; `allowBackup=false`. Data Safety must match `docs/PRIVACY.md` exactly.
+Consistency check: `aapt2 dump permissions` on the built 0.2.7 APK lists five permissions and **no `android.permission.INTERNET`**; there are no ads or analytics SDKs; `allowBackup=false`. Data Safety must match `docs/PRIVACY.md` exactly.
 
 ## 4) Permissions — justification for the Console
 
-The app requests six permissions, all for local reminders. None of them is used to collect or transmit data.
+The app requests five permissions, all for local reminders. None of them is used to collect or transmit data.
 
 | Permission | Why Awraqi needs it |
 |---|---|
@@ -97,7 +97,6 @@ The app requests six permissions, all for local reminders. None of them is used 
 | `WAKE_LOCK` | Wake the device briefly so the daily check can run and the reminder is delivered on time. |
 | `RECEIVE_BOOT_COMPLETED` | Re-schedule the reminder work after a reboot, so reminders survive a restart. |
 | `FOREGROUND_SERVICE` | Let the daily check finish without being interrupted by the system. |
-| `ACCESS_NETWORK_STATE` | Read the connection state only. It cannot open a connection, and the app has no INTERNET permission. |
 | `com.eslam.awraqi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | App-internal permission added by AndroidX; it keeps the app's own broadcasts private to the app. |
 
 **Not requested, on purpose:** `INTERNET`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`, contacts, location, camera, microphone, SMS, phone state.

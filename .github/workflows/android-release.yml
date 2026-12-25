@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version label for the artifact name (e.g. 0.2.6)'
+        description: 'Version label for the artifact name (e.g. 0.2.7)'
         required: true
 
 permissions:
@@ -46,8 +46,9 @@ jobs:
           AQ_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          cd android
           ./gradlew --no-daemon clean assembleRelease
-          APK=$(find app/build/outputs/apk/release -name '*-release.apk' | head -n1)
+          APK=$(find android/app/build/outputs/apk/release -name '*-release.apk' | head -n1)
           echo "APK_PATH=$APK" >> "$GITHUB_ENV"
           sha256sum "$APK" > "$RUNNER_TEMP/apk.sha256"
 

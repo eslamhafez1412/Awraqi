@@ -1,6 +1,6 @@
 # سياسة الخصوصية — Privacy Policy
 
-الإصدار 0.2.6 · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
+الإصدار 0.2.7 · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
 جهة الاتصال: **eeslamhafez@gmail.com**
 
 ---
@@ -31,7 +31,7 @@
 لا تحليلات، لا إعلانات، لا معرّفات إعلانية، لا سكربتات طرف ثالث، لا مكتبات بتجمع بيانات استخدام. التطبيق مش بيعرف حتى إنك فتحته.
 
 ### ٦) الصلاحيات
-ستة أذون، كلها لتنبيهات محلية: `WAKE_LOCK`، `ACCESS_NETWORK_STATE` (قراءة حالة الشبكة بس)، `RECEIVE_BOOT_COMPLETED`، `FOREGROUND_SERVICE`، `POST_NOTIFICATIONS` (إذن الإشعارات على أندرويد ١٣+، وبيتطلب أول مرة تشغّل التنبيهات)، و`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (داخلية للتطبيق). الشرح الكامل في [INSTALL.md](INSTALL.md).
+خمسة أذون، كلها لتنبيهات محلية: `WAKE_LOCK`، `RECEIVE_BOOT_COMPLETED`، `FOREGROUND_SERVICE`، `POST_NOTIFICATIONS` (إذن الإشعارات على أندرويد ١٣+، وبيتطلب أول مرة تشغّل التنبيهات)، و`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (داخلية للتطبيق). الشرح الكامل في [INSTALL.md](INSTALL.md).
 
 ### ٧) الإشعارات
 محلية بالكامل، ومولّدة من بياناتك على الجهاز. مفيش خدمة إشعارات خارجية، ومفيش توكن بوش. الإشعارات محتاجة إذن النظام (`POST_NOTIFICATIONS`) على أندرويد ١٣+، ولو مقفول التطبيق بيوريك إنها مقفولة وإزاي تفتحها.
@@ -81,7 +81,7 @@ Paper data is stored with **AES-GCM** under a 256-bit key generated inside the *
 No analytics, no ads, no advertising identifiers, no third-party scripts, no usage-collecting libraries. The app does not even know it was opened.
 
 ### 6) Permissions
-Six permissions, all for local reminders: `WAKE_LOCK`, `ACCESS_NETWORK_STATE` (reads connection state only), `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` (the notification permission on Android 13+, asked the first time you turn alerts on), and `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (internal to the app). Full explanation in [INSTALL.md](INSTALL.md).
+Five permissions, all for local reminders: `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` (the notification permission on Android 13+, asked the first time you turn alerts on), and `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (internal to the app). Full explanation in [INSTALL.md](INSTALL.md).
 
 ### 7) Notifications
 Entirely local, generated from data on the device. No external notification service and no push token. Notifications need the system permission (`POST_NOTIFICATIONS`) on Android 13+; when it is off the app shows alerts as off and how to enable them.

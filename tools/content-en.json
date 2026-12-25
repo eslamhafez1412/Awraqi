@@ -1,0 +1,442 @@
+{
+  "nid-first": {
+    "name": "National ID card — first issue",
+    "keywords": ["national id", "id card", "first time"],
+    "docs": ["Birth certificate stamped by the school or university", "A guarantor from relatives up to the third degree"],
+    "notes": ["First issue cannot be done online: you must go in person for photographing.", "The card is valid for 7 years from issue."],
+    "place": "The civil registry office for your home address (in-person photographing is required)",
+    "fee": "Not verified",
+    "feeNotes": ["The Civil Status Sector does not publish fees on its website. Call 16582 or ask the branch before you go."],
+    "duration": "Not verified"
+  },
+  "nid-renew": {
+    "name": "National ID card — renewal",
+    "keywords": ["renew id", "national id", "id renewal"],
+    "docs": ["Your current national ID card", "Marriage certificate if married"],
+    "notes": ["Renew within 3 months of the expiry date.", "Online payment by Visa/Mastercard or Fawry."],
+    "place": "Egypt Services Centre, civil registry office, or online through the sector's website",
+    "fee": "Not verified",
+    "feeNotes": ["The fee depends on the service type (regular/express) and where you apply."],
+    "duration": "48 hours in Greater Cairo, 72 hours in governorates (online service)"
+  },
+  "nid-lost": {
+    "name": "National ID card — replacement (lost)",
+    "keywords": ["lost id", "replacement id"],
+    "docs": ["The old card if you still have it", "Marriage certificate if married"],
+    "notes": ["If the card is more than 7 years old you must go to the registry to be photographed."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "nid-damaged": {
+    "name": "National ID card — replacement (damaged)",
+    "keywords": ["damaged id", "replacement id"],
+    "docs": ["The damaged card", "Marriage certificate if married"],
+    "notes": [],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "nid-change": {
+    "name": "National ID card — change of data",
+    "keywords": ["change id data", "correct id"],
+    "docs": ["The old card", "The document proving the change"],
+    "notes": ["Changing data on a certificate or card needs supporting documents and cannot be done online."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "family-record": {
+    "name": "Family record (pre-printed)",
+    "keywords": ["family record", "qayd", "household record"],
+    "docs": ["Copies of both spouses' ID cards", "Marriage or divorce certificate", "Children's birth certificates if any", "Death certificates if any"],
+    "notes": ["A machine-readable family record (second copy) is available online on the Civil Status Sector website."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "birth-first": {
+    "name": "Birth certificate — first issue",
+    "keywords": ["birth certificate", "newborn", "birth registration"],
+    "docs": ["Registration data at the health office of the place of birth"],
+    "notes": ["A birth must be reported within 15 days of delivery."],
+    "place": "The health office of the district of birth, then the civil registry",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "birth-copy": {
+    "name": "Birth certificate — copy",
+    "keywords": ["birth certificate", "copy of birth", "lost birth certificate"],
+    "docs": ["National ID card (or the registration number)"],
+    "notes": ["A machine-readable certificate must have been issued before you can request it online."],
+    "place": "Egypt Services Centre, civil registry office, or online",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "48 hours in Greater Cairo, 72 hours in governorates (online service)"
+  },
+  "death-cert": {
+    "name": "Death certificate",
+    "keywords": ["death certificate", "death record"],
+    "docs": ["The citizen's ID card"],
+    "notes": ["A copy of the machine-readable death record is available online on the sector's website."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "marriage-cert": {
+    "name": "Marriage certificate",
+    "keywords": ["marriage certificate", "marriage contract"],
+    "docs": ["The citizen's ID card"],
+    "notes": ["Foreign-language versions are available for use outside Egypt."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "divorce-cert": {
+    "name": "Divorce certificate",
+    "keywords": ["divorce certificate", "divorce record"],
+    "docs": ["The citizen's ID card"],
+    "notes": ["The divorce must already be registered in the civil registry."],
+    "place": "Egypt Services Centre or the civil registry office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "criminal-record": {
+    "name": "Criminal record certificate (urgent)",
+    "keywords": ["criminal record", "police record", "fish"],
+    "docs": ["National ID card"],
+    "notes": ["You do not have to apply where you live; any computerised centre works.", "The electronic version needs no Foreign Ministry attestation."],
+    "place": "Egypt Services Centre, or any computerised police station (220 sites nationwide)",
+    "fee": "Not verified",
+    "feeNotes": ["Fees differ between regular and urgent, and are not published on the ministry website."],
+    "duration": "Not verified"
+  },
+  "passport-new": {
+    "name": "New machine-readable passport",
+    "keywords": ["passport", "travel document"],
+    "docs": ["Valid national ID card (applicants over 15)", "Birth certificate and national number for applicants under 15", "School or university enrolment certificates for students", "Previous passport if any", "Proof of marital status for women if not on the ID", "Travel health insurance valid for the passport's term"],
+    "notes": ["The passport is valid for 7 years.", "Form 29 is free from the department or its branches.", "The passport is personal and cannot include a spouse or children."],
+    "place": "Passports, Immigration and Nationality Department (Abbassia) or the passport branch for your residence",
+    "fee": "EGP 705",
+    "feeNotes": ["Base machine-readable passport fee per the Ministry of Interior website."],
+    "duration": "Not verified"
+  },
+  "passport-urgent": {
+    "name": "Urgent passport (next working day)",
+    "keywords": ["urgent passport", "express passport"],
+    "docs": ["Same documents as the regular passport"],
+    "notes": ["Jurisdiction applies at passport sections but not at mall offices or mobile units."],
+    "place": "Passports Department HQ, governorate passport sections, mall offices and mobile units",
+    "fee": "EGP 705 + EGP 100 urgent service",
+    "feeNotes": ["Base fee 705 and 100 for the urgent service."],
+    "duration": "Delivered the next working day"
+  },
+  "passport-premium": {
+    "name": "Premium passport (same day)",
+    "keywords": ["premium passport", "same day passport"],
+    "docs": ["Same documents as the regular passport"],
+    "notes": ["Optional service, not tied to your place of residence."],
+    "place": "Passports Department HQ, mall offices, mobile units",
+    "fee": "EGP 705 + EGP 500 premium service",
+    "feeNotes": ["Base fee 705 and 500 for the premium service."],
+    "duration": "Issued and collected on the same day"
+  },
+  "passport-lost": {
+    "name": "Passport replacement (lost or damaged)",
+    "keywords": ["lost passport", "damaged passport", "replace passport"],
+    "docs": ["Police report of loss (for lost)", "The damaged passport (for damaged)", "National ID card"],
+    "notes": ["File the loss report at the police station first."],
+    "place": "Passports, Immigration and Nationality Department or the passport branch for your residence",
+    "fee": "EGP 1,155",
+    "feeNotes": ["Replacement fee per the Ministry of Interior website."],
+    "duration": "Not verified"
+  },
+  "driving-license": {
+    "name": "Driving licence — issue or renewal",
+    "keywords": ["driving licence", "driving license", "renew licence", "traffic"],
+    "docs": ["National ID card", "Traffic file (eyesight test and medicals) for a first issue", "The old licence for renewal"],
+    "notes": ["The licence is valid for 5 or 10 years depending on your choice.", "Clear any traffic fines first."],
+    "place": "The traffic unit for your place of residence",
+    "fee": "Not verified",
+    "feeNotes": ["The official fee table on the traffic portal lists old law figures (EGP 1 per 5 years); the amounts actually collected are higher. Ask your traffic unit."],
+    "duration": "Not verified"
+  },
+  "license-lost": {
+    "name": "Driving licence — replacement (lost)",
+    "keywords": ["lost licence", "replace licence"],
+    "docs": ["Police report of the loss", "National ID card"],
+    "notes": ["Get the loss report from the police station first."],
+    "place": "The traffic section that issued the licence, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "license-damaged": {
+    "name": "Driving licence — replacement (damaged)",
+    "keywords": ["damaged licence"],
+    "docs": ["The damaged licence", "National ID card"],
+    "notes": [],
+    "place": "The traffic section that issued the licence, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "vehicle-renew": {
+    "name": "Vehicle licence renewal without inspection",
+    "keywords": ["car licence", "vehicle renewal", "no inspection"],
+    "docs": ["Copy of the vehicle licence", "Traffic fines clearance certificate"],
+    "notes": ["Available without inspection when the licence is valid or only recently expired."],
+    "place": "Traffic unit or Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": ["Fees depend on engine size and licence type. The traffic portal's tax table is official but does not cover every collected amount."],
+    "duration": "Not verified"
+  },
+  "vehicle-reg-lost": {
+    "name": "Vehicle licence — replacement (lost)",
+    "keywords": ["lost car licence", "vehicle registration lost"],
+    "docs": ["Copy of the police loss report", "Licence data or a copy of it"],
+    "notes": [],
+    "place": "Traffic unit or Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "sticker-damaged": {
+    "name": "Electronic sticker — replacement (damaged)",
+    "keywords": ["electronic sticker", "sticker replacement"],
+    "docs": ["Copy of the vehicle licence", "The damaged electronic sticker", "National ID card"],
+    "notes": [],
+    "place": "Traffic unit",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "traffic-clearance": {
+    "name": "Traffic fines clearance certificate",
+    "keywords": ["clearance", "traffic fines", "no fines certificate"],
+    "docs": ["Original national ID (or passport for foreigners, or a power of attorney)"],
+    "notes": ["Pay any recorded fines on the vehicle first."],
+    "place": "Traffic unit or Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "traffic-fines": {
+    "name": "Pay traffic fines online",
+    "keywords": ["fines", "pay fines", "traffic violations"],
+    "docs": ["Plate or licence number", "An electronic payment method"],
+    "notes": [],
+    "place": "Egypt Services Centre or the government e-payment portal",
+    "fee": "Not verified",
+    "feeNotes": ["You pay the fine amount itself; no published service fee."],
+    "duration": "Not verified"
+  },
+  "poa-general": {
+    "name": "General power of attorney",
+    "keywords": ["power of attorney", "poa", "notary"],
+    "docs": ["Copy of your national ID", "Copies of the lawyer's or lawyers' IDs", "Proof of authority when acting for someone else"],
+    "notes": ["There are several types (general, specific, comprehensive, court cases, car sale). Pick the right one before you go."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": ["Power-of-attorney fees vary by type and are not published on the ministry portal. Ask the notary office or an Egypt Services Centre."],
+    "duration": "Not verified"
+  },
+  "poa-general-full": {
+    "name": "Comprehensive general power of attorney (general + banks)",
+    "keywords": ["comprehensive poa", "bank poa"],
+    "docs": ["Copy of your national ID", "Copies of the lawyer's or lawyers' IDs", "Proof of authority when acting for someone else"],
+    "notes": ["The comprehensive type is also accepted by banks, unlike the ordinary general one."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-general-custom": {
+    "name": "Custom general power of attorney",
+    "keywords": ["custom poa", "specific general poa"],
+    "docs": ["Copy of your national ID", "Copy of the agent's ID", "Proof of authority when acting for someone else"],
+    "notes": [],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-cases": {
+    "name": "Power of attorney for court cases",
+    "keywords": ["court poa", "lawyer poa"],
+    "docs": ["Copy of your national ID", "Copies of the lawyer's or lawyers' IDs", "Proof of authority when acting for someone else"],
+    "notes": ["Your lawyer needs it to pursue the case on your behalf."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-car-sale": {
+    "name": "Power of attorney to sell a car",
+    "keywords": ["car sale poa", "sell car by proxy"],
+    "docs": ["Original valid national ID of the principal", "Valid vehicle licence, or a traffic data certificate issued within the last month", "Agent's name, job, address and nationality"],
+    "notes": ["If the licence has expired, withdraw it and obtain a fresh data certificate first."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-marital": {
+    "name": "Power of attorney for marital matters",
+    "keywords": ["marital poa", "marriage matters"],
+    "docs": ["Copy of your national ID", "Copy of the agent's ID (the agent must be a lawyer or a relative up to the third degree)", "Proof of authority when acting for someone else"],
+    "notes": ["The agent condition matters: a lawyer or a relative up to the third degree."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-tax": {
+    "name": "Power of attorney for tax matters",
+    "keywords": ["tax poa", "accountant poa"],
+    "docs": ["Copy of your national ID", "Copy of the agent's ID (the agent must be an accountant)", "Original commercial register if acting for a company", "Proof of authority when acting for someone else"],
+    "notes": ["The agent must be an accountant."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-pension": {
+    "name": "Power of attorney to collect a pension",
+    "keywords": ["pension poa", "collect pension"],
+    "docs": ["Copy of your national ID", "Copy of the agent's ID", "Proof of authority when acting for someone else"],
+    "notes": [],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "poa-mortgage": {
+    "name": "Power of attorney for mortgage matters",
+    "keywords": ["mortgage poa", "mortgage"],
+    "docs": ["National ID card", "Property documents", "Agent's details"],
+    "notes": ["You need the property data and proof of ownership."],
+    "place": "Real Estate Registration and Notarisation office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "car-sale-contract": {
+    "name": "Notarised car sale contract",
+    "keywords": ["car sale contract", "sell car contract"],
+    "docs": ["Original national ID, or passport for foreigners, or a power of attorney"],
+    "notes": ["Notarisation is what proves the transfer of ownership officially."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "lease-contract": {
+    "name": "Notarised lease contract",
+    "keywords": ["lease", "rent contract", "tenancy"],
+    "docs": ["Original national ID, or passport for foreigners, or a power of attorney"],
+    "notes": [],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "inheritance": {
+    "name": "Inheritance certificate",
+    "keywords": ["inheritance", "heirs certificate"],
+    "docs": ["Original national ID (or passport for foreigners, or a power of attorney)", "Proof of legal standing for the request"],
+    "notes": ["You also need the deceased's death certificate and a family record showing the heirs."],
+    "place": "Real Estate Registration and Notarisation office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "judgment-copy": {
+    "name": "Official copy of a court judgment",
+    "keywords": ["judgment copy", "court ruling copy"],
+    "docs": ["Original national ID, passport, or a power of attorney"],
+    "notes": ["You must be a party to the case or an authorised agent."],
+    "place": "The court clerk's office that issued the judgment, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "judgment-executable": {
+    "name": "Executable form of a judgment",
+    "keywords": ["executable judgment", "enforce judgment"],
+    "docs": ["Original national ID or a power of attorney", "A copy of the judgment"],
+    "notes": ["The executable form is what makes a judgment enforceable."],
+    "place": "The court clerk's office, or an Egypt Services Centre",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "case-status-cert": {
+    "name": "Court schedule certificate (case status)",
+    "keywords": ["case status", "court schedule"],
+    "docs": ["Original national ID if you are a party", "Original power of attorney if you are an agent"],
+    "notes": ["Issued to any party to the case or their agent."],
+    "place": "The court clerk's office",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "guardianship": {
+    "name": "Guardianship order",
+    "keywords": ["guardianship", "guardian order"],
+    "docs": ["Original national ID, passport, or a power of attorney", "Documents proving your standing"],
+    "notes": [],
+    "place": "Egypt Services Centre or the competent court",
+    "fee": "Not verified",
+    "feeNotes": [],
+    "duration": "Not verified"
+  },
+  "mfa-attestation": {
+    "name": "Foreign Ministry attestation of documents",
+    "keywords": ["attestation", "legalisation", "foreign ministry", "apostille"],
+    "docs": ["The document after endorsement by the issuing authority (civil status, Ministry of Justice, notary, Ministry of Health, depending on the document)", "A certified translation sharing a joint stamp with the original if a translation is needed"],
+    "notes": ["The Foreign Ministry does not attest a document directly: the issuing authority must endorse it first, and each document type has its own chain of endorsements.", "The electronic criminal record needs no attestation."],
+    "place": "Foreign Ministry attestation offices (El Meriland, Ahmed Orabi, and others across governorates)",
+    "fee": "EGP 115 for standard attestation, EGP 410 for commercial",
+    "feeNotes": ["Attesting both the original and the translation is charged twice."],
+    "duration": "Not verified"
+  },
+  "work-permit-foreign": {
+    "name": "Work permit for foreigners",
+    "keywords": ["work permit", "foreign worker"],
+    "docs": ["Documents required by the foreign work permit office at the manpower directorate", "Employer approval"],
+    "notes": ["The permit is valid for one year or less, and can be extended after paying the fee."],
+    "place": "Foreign work permit office at manpower directorates, the Petroleum Authority, or the Investment and Free Zones Authority",
+    "fee": "EGP 1,000 for all foreigners in general",
+    "feeNotes": ["Exempt: Greek and Palestinian nationals, Sudanese working in the private sector, and those exempt under international agreements."],
+    "duration": "48 hours from a complete application"
+  },
+  "work-permit-renew": {
+    "name": "Work permit renewal for foreigners",
+    "keywords": ["renew work permit", "work permit"],
+    "docs": ["The previous work permit card", "Postal money order for the fees", "Approval of the entity that approved the work", "Report on the progress of the Egyptian assistant (for experts and technicians)"],
+    "notes": ["Apply one month before expiry, or within 14 days after it at most."],
+    "place": "Foreign work permit office at the manpower directorate",
+    "fee": "EGP 100 for all foreigners (EGP 50 for Arab nationals) + EGP 4,100 specific tax and stamps",
+    "feeNotes": ["Figures from the Ministry of Labour page; later decrees may have changed the brackets."],
+    "duration": "Same day after a complete renewal application"
+  },
+  "tax-card": {
+    "name": "Tax card",
+    "keywords": ["tax card", "tax file", "taxes"],
+    "docs": ["Tax card application form", "Copy of the dated lease or notarised title deed", "Copy of your ID", "Copy of the notarised company contract if there are partners", "Electricity bill or the meter insurance receipt"],
+    "notes": ["A certificate confirming the tax file is open is issued while the card is being produced.", "No special conditions, but documents must be valid."],
+    "place": "The competent tax office, or the one-stop-shop unit at the MSMEDA branch",
+    "fee": "Not verified",
+    "feeNotes": ["The Tax Authority does not publish the service fee on its page. Ask the competent office."],
+    "duration": "Not verified"
+  }
+}

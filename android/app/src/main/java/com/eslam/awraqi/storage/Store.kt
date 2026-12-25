@@ -1,0 +1,99 @@
+package com.eslam.awraqi.storage
+
+import com.eslam.awraqi.data.*
+
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.work.*
+import org.json.JSONArray
+import org.json.JSONObject
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+object Store {
+    private const val PREF = "awraqi"
+    private const val KEY_PAPERS = "papers"
+    private const val KEY_LANG = "lang"
+    private const val ALIAS = "awraqi_papers_key"
+
+    private fun key(): SecretKey {
+        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (ks.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
+        val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        gen.init(
+            KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .build()
+        )
+        return gen.generateKey()
+    }
+
+    private fun encrypt(plain: String): String {
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, key())
+        val ct = cipher.doFinal(plain.toByteArray())
+        return Base64.encodeToString(cipher.iv, Base64.NO_WRAP) + ":" + Base64.encodeToString(ct, Base64.NO_WRAP)
+    }
+
+    private fun decrypt(payload: String): String {
+        val parts = payload.split(":")
+        if (parts.size != 2) return "[]"
+        val iv = Base64.decode(parts[0], Base64.NO_WRAP)
+        val ct = Base64.decode(parts[1], Base64.NO_WRAP)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, iv))
+        return String(cipher.doFinal(ct))
+    }
+
+    /** نفس مفتاح التطبيق — بيستخدمه ملف النسخة الاحتياطية بس. */
+    internal fun backupKey(): SecretKey = key()
+
+    fun prefs(ctx: Context) = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE)
+
+    fun lang(ctx: Context): String = prefs(ctx).getString(KEY_LANG, "ar") ?: "ar"
+    fun agreed(ctx: Context): Boolean = prefs(ctx).getBoolean("agreed", false)
+    fun setAgreed(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("agreed", v).apply()
+    fun setLang(ctx: Context, l: String) = prefs(ctx).edit().putString(KEY_LANG, l).apply()
+
+    /** 0 = حسب النظام (الافتراضي) · 1 = فاتح · 2 = ليلي */
+    fun themeMode(ctx: Context): Int = prefs(ctx).getInt("theme_mode", 0)
+    fun setThemeMode(ctx: Context, m: Int) = prefs(ctx).edit().putInt("theme_mode", m).apply()
+
+    fun load(ctx: Context): MutableList<Paper> {
+        val raw = prefs(ctx).getString(KEY_PAPERS, null) ?: return mutableListOf()
+        val json = try { decrypt(raw) } catch (e: Exception) { "[]" }
+        val arr = JSONArray(json)
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            Paper(
+                o.getString("id"), o.getString("type"), o.optString("label"),
+                o.optString("issued"), o.getString("expiry")
+            )
+        }.toMutableList()
+    }
+
+    fun save(ctx: Context, list: List<Paper>) {
+        val arr = JSONArray()
+        list.forEach { p ->
+            arr.put(
+                JSONObject()
+                    .put("id", p.id).put("type", p.type).put("label", p.label)
+                    .put("issued", p.issued).put("expiry", p.expiry)
+            )
+        }
+        prefs(ctx).edit().putString(KEY_PAPERS, encrypt(arr.toString())).apply()
+    }
+}
+
+/* ===================== التنبيهات ===================== */

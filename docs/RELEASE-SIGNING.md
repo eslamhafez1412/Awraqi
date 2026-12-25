@@ -20,7 +20,7 @@
 لو المفتاح ضاع، **مفيش تحديث مكاني**: كل نسخة جديدة لازم تتوقّع بمفتاح جديد، والمستخدم لازم يمسح القديمة وينزّل الجديدة. عشان كده نسخة احتياطية من المفتاح لازم تفضل مع المستخدم.
 
 ## إصدار نسخة
-1. غيّر `versionCode` و`versionName` في `app/build.gradle.kts`.
+1. غيّر `versionCode` و`versionName` في `android/app/build.gradle.kts`.
 2. زوّد سطر في `docs/CHANGELOG.md`.
-3. اعمل tag: `git tag v0.2.6 && git push origin v0.2.6`.
+3. اعمل tag: `git tag v0.2.7 && git push origin v0.2.7`.
 4. الـworkflow بيبني ويرفع الـAPK على الـRelease.

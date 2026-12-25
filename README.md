@@ -1,37 +1,116 @@
 # أوراقي — Awraqi
 
-**متتبع الأوراق والمواعيد · Papers & Expiry Tracker**
+![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![min android](docs/badges/min-android.svg) ![target android](docs/badges/target-android.svg) ![no internet](docs/badges/no-internet.svg) ![offline](docs/badges/offline.svg)
 
-![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![no internet](docs/badges/no-internet.svg) ![offline](docs/badges/offline.svg)
+**تطبيق أندرويد لأوراقك الحكومية المصرية: ٤٤ خدمة بمستنداتها ورسومها ومدتها ومكانها، ومتابعة صلاحية أوراقك بتنبيه قبل ما تنتهي. من غير حساب، من غير خادم، ومن غير صلاحية إنترنت.**
 
-**تطبيق أندرويد عربي بيجاوب على سؤال واحد: عايز أطلّع ورقة، محتاج إيه، وأدفع كام، وبتاخد قد إيه، وأروح فين؟ وكمان بيتابع صلاحية أوراقك وينبهك قبل ما تنتهي.**
-
-**[⬇️ نزّل من صفحة الـReleases](https://github.com/eslamhafez1412/Awraqi/releases)**
-
-**[سياسة الخصوصية · Privacy](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html)**
-
-[English](#english) · [العربية](#عربي)
+[English](#english) · [عربي](#عربي)
 
 <img src="docs/store/feature-graphic-1024x500.png" alt="Awraqi — أوراقي" width="100%">
 
 | | |
 | --- | --- |
-| **المطوّر** | **Eslam Hafez** |
+| **المطوّر** | Eslam Hafez |
 | **معرّف الحزمة** | `com.eslam.awraqi` |
-| **المنصة** | أندرويد 8.0+ (API 26)، والـtarget ‏API 35 |
-| **الإنترنت** | مفيش صلاحية `INTERNET` أصلًا، وكل اللينكات الرسمية بتفتح في المتصفح بره التطبيق |
-| **التخزين** | على الجهاز بس، مشفّر AES-GCM 256 بمفتاح جوه Android Keystore، و`allowBackup=false` |
+| **المنصة** | أندرويد 8.0+ (API 26+) · هدف 35 (أندرويد 15) |
+| **الإنترنت** | مفيش صلاحية `INTERNET` أصلًا — التطبيق مش قادر يتصل بالنت |
+| **الإصدار في الكود** | 0.2.7 (versionCode 11) |
+| **تنزيل الـAPK** | من [صفحة Releases](https://github.com/eslamhafez1412/Awraqi/releases) |
 | **الترخيص** | [GNU GPL v3](LICENSE) |
+| **الخصوصية** | [docs/PRIVACY.md](docs/PRIVACY.md) · [صفحة منشورة](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html) |
 
 ---
 
-## ١) الخدمات · ٤٤ خدمة
+# عربي
 
-كل خدمة جوه التطبيق فيها: المستندات المطلوبة، والرسوم، والمدة، والمكان اللي تروحه، وملاحظات عملية، ولينكات رسمية، والمصدر وتاريخ آخر تحديث.
+## ١) بيعمل إيه
 
-**الرسوم:** بتتكتب لما الصفحة الرسمية بتنشر رقم بنفسها (٧ خدمة)، واللي مش منشور مكتوب **«غير مؤكد»** (٣٧ خدمة) ومحتاج تسأل الرقم ١٦٥٨٢ أو الفرع. المدة كمان: ٦ خدمات بمدة منشورة رسميًا، والباقي غير مؤكد. مفيش خدمة مكتوب عليها إن رسومها متحققة وهي مش كده.
+تختار الخدمة الحكومية اللي محتاجها، فتلاقي **المستندات المطلوبة، الرسوم، المدة، المكان، ولينك الصفحة الرسمية**. وتسجّل أوراقك أنت بتاريخ الانتهاء، والتطبيق يحسب الأيام الباقية وينبهك قبلها بشهر. كل ده على الجهاز، من غير حساب ومن غير ما حاجة تخرج من تليفونك.
 
-### أحوال مدنية · Civil status (12)
+## ٢) الشاشات
+
+| الشاشة | بتعمل إيه | إزاي توصلها |
+| --- | --- | --- |
+| **أوراقي** | أوراقك بالأيام الباقية، وورقة منتهية بتبان ببادج «منتهية» + عدد الأيام | أول تاب |
+| **الخدمات** | ٤٤ خدمة، بحث عربي/إنجليزي، فلترة بالفئة | تاب «الخدمات» |
+| **تفاصيل الخدمة** | مستندات، رسوم، مدة، الجهة، ملاحظات، لينكات رسمية، المصدر وتاريخ المراجعة | اضغط على خدمة |
+| **الكالندر** | شهر كامل بأيام الانتهاء + «اللي جاي» ٣٠/٦٠/٩٠ يوم | تاب «الكالندر» |
+| **الإشعارات** | إشعارات محلية من أوراقك، وعلّم الكل كمقروء | الجرس فوق |
+| **الإعدادات** | اللغة · المظهر · النسخة الاحتياطية · التنبيهات · الخصوصية · عن التطبيق | تاب «الإعدادات» |
+| **أضف ورقة** | نوع + اسم + تاريخ الإصدار وتاريخ الانتهاء **من كالندر جوه التطبيق** (مفيش كتابة تاريخ بالإيد) | زرار «أضف ورقة» |
+
+## ٣) الأوراق
+
+- **إضافة وتعديل وحذف**، والنوع من قايمة أنواع جاهزة، والاسم اختياري (لو سيبته فاضي بيتكتب نوع الورقة).
+- **تاريخان:** الإصدار والانتهاء، الاتنين بيتفتحوا كالندر مكتوب جوه التطبيق (شهور وأيام عربية، الأسبوع يبدأ بالأحد من اليمين، وبيقلب LTR في الإنجليزي).
+- **تحقق:** الانتهاء لازم بعد الإصدار، ولو التاريخ في الماضي بتظهر ملاحظة محايدة مش خطأ.
+- **العدّاد بالقواعد العربية الصح:** «تنتهي النهارده» · «تنتهي بكرة» · «باقي يومين» · «باقي N أيام» (٣–١٠) · «باقي N يوم» (١١+). والمنتهي بيتعكس بنفس القاعدة: «انتهت إمبارح» · «منتهية من يومين» · «منتهية من N يوم».
+- **الورقة المنتهية** بتبان ببادج ممتلئ وعدد الأيام اللي عدّت.
+
+## ٤) الخدمات
+
+- **٤٤ خدمة** في ٨ فئات: أحوال مدنية (١٢) · جوازات وهجرة (٤) · مرور ورخص (٨) · توثيق وشهر عقاري (١١) · محاكم (٥) · قوى عاملة (٢) · مشروعات (١) · ضرائب (١).
+- **بحث** عربي وإنجليزي بمساواة ذكية (بيتجاهل التشكيل والتطويل، وبيوحّد أ/إ/آ ← ا، ى ← ي، ة ← ه).
+- **شرائح الفئات** الثمانية + «الكل».
+- **شاشة الخدمة:** المستندات المطلوبة، الرسوم، المدة، الجهة المسؤولة، الملاحظات، ولينكات رسمية مصنّفة (صفحة الخدمة · البوابة · الجهة · جدول الرسوم · الفروع · عن الخدمة)، ومعاها **المصدر وتاريخ آخر تحديث للبيانات**، و**«آخر مراجعة»** — والـ٤٤ خدمة دلوقتي حالتها «غير مُراجَع»، وأي خدمة تعدّي عليها ٦ شهور من غير مراجعة بتاخد علامة «محتاج مراجعة».
+- **بيانات الخدمات مصدرها واحد:** `src/data/services.json` للويب و`android/app/src/main/assets/services.json` للأندرويد، والسكربت `tools/sync-android.mjs --check` بيفشل لو اختلفوا.
+
+## ٥) الكالندر
+
+شهر كامل، أيام الانتهاء معلّمة، النهارده معلّم، والضغط على يوم بيوريك أوراق اليوم ده، وتحته «اللي جاي»: ٣٠ و٦٠ و٩٠ يوم.
+
+## ٦) الإشعارات
+
+- تنبيه محلي لكل ورقة **قبل الانتهاء بـ٣٠ يوم**.
+- فحص يومي بـ`WorkManager`، والجدولة بترجع تلقائيًا بعد إعادة تشغيل الموبايل.
+- قناة خاصة `awraqi_expiry` وأيقونة أحادية اللون `ic_stat_awraqi`.
+- شاشة إشعارات جوه التطبيق بعدد غير المقروء، و«علّم الكل كمقروء».
+- سويتش التنبيهات بيقرا الحالة الحقيقية (إشعارات النظام + الإذن)، ولو مقفولة بيوديك لإعدادات النظام، والحالة بتتحدّث أول ما ترجع.
+
+## ٧) النسخة الاحتياطية المشفّرة
+
+- **تصدير** ملف واحد في المكان اللي تختاره أنت (AES-256-GCM، صيغة `AWRAQI-BACKUP-1`)، و**استيراد** في أي وقت.
+- الدمج بالـid: الموجود على الجهاز بيفضل زي ما هو، والناقص بس بيتضاف — مفيش تكرار ومفيش ضياع.
+
+> **قيد لازم تعرفه:** المفتاح اللي بيشفّر الملف هو نفسه مفتاح الجهاز اللي في Android Keystore، ومش بيتصدّر. يعني الملف **بيتقرا على نفس الجهاز بس**. النسخة دي بتحميك من مسح أو تعديل بالغلط، **مش** من ضياع التليفون أو مسح بيانات التطبيق.
+
+## ٨) الخصوصية
+
+- **مفيش جمع بيانات، مفيش حسابات، مفيش تتبع، مفيش إعلانات، ومفيش صلاحية إنترنت.**
+- **سياسة خصوصية كاملة جوه التطبيق** بـ١٢ قسم بالعربي والإنجليزي، بتتقرا أوفلاين من الإعدادات أو من شاشة «قبل ما تبدأ»، وفي آخرها لينك الصفحة المنشورة على الويب.
+- **شاشة أول تشغيل** بتشرح الخصوصية والأذون الخمسة قبل الموافقة، والموافقة بتتحفظ على الجهاز.
+
+## ٩) الصلاحيات — خمسة، ومفيش شبكة
+
+| الصلاحية | ليه |
+| --- | --- |
+| `POST_NOTIFICATIONS` | إظهار التنبيه على أندرويد ١٣+، وبيتطلب أول مرة تشغّل التنبيهات |
+| `WAKE_LOCK` | تصحي الجهاز لحظة الفحص اليومي عشان التنبيه يظهر في معاده |
+| `RECEIVE_BOOT_COMPLETED` | ترجّع جدولة التنبيهات بعد إعادة التشغيل |
+| `FOREGROUND_SERVICE` | الفحص اليومي يخلص من غير ما يتقطع |
+| `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | صلاحية داخلية للتطبيق، مش بتوصل لتطبيق تاني |
+
+**مفيش `INTERNET`.** و`ACCESS_NETWORK_STATE` اللي كانت جاية من مكتبة `WorkManager` اتشالت من المانيفست المدموج بـ`tools:node="remove"` — مفيش أي كود بيستخدمها. اللينكات الرسمية بتفتح في المتصفح بتاعك، والمتصفح هو اللي بيتصل.
+
+## ١٠) التخزين والتشفير
+
+- الأوراق بتتخزن JSON مشفّر **AES-GCM 256** في `SharedPreferences`، والمفتاح ٢٥٦-بت متولّد جوه **Android Keystore** ومعلّم كغير قابل للاستخراج.
+- `allowBackup=false`: مفيش نسخة سحابية ولا خادم.
+- اللغة والموافقة والمظهر قيم عادية في نفس الـ`SharedPreferences`.
+- مسح بيانات التطبيق = مسح البيانات + المفتاح = استرجاع مستحيل.
+
+## ١١) الرسوم — إيه اللي متحقق وإيه اللي لأ
+
+- **٧ خدمات** فيها رقم رسوم منشور على صفحة رسمية، وبيتعرض زي ما هو ومعلّم إنه **رسمي**.
+- **٣٧ خدمة** الصفحة الرسمية بتاعتها مش ناشرة رقم، فمكتوب **«غير مؤكد»** — مفيش رقم مخترع. والخدمات المرورية بتوديك على **جدول الرسوم الرسمي** بدل ما تعرض رقم (٨ لينكات جداول رسوم).
+- **المدة:** ٦ خدمات بمدة منشورة، و٣٨ «غير مؤكد».
+- **١٢٢ لينك رسمي** في البيانات كلها، وكل خدمة ليها لينك صفحة رسمية واحدة على الأقل (`linksVerifiedAt`: 2026-12-25).
+
+## ١٢) الخدمات الـ٤٤
+
+الرسوم اللي جنبها **✓** منشورة على صفحة رسمية. الباقي «غير مؤكد» ومحتاج تتأكد في المكتب أو على 16582 قبل ما تروح.
+
+#### أحوال مدنية (12)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
@@ -48,16 +127,16 @@
 | وثيقة طلاق مميكنة | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/30) |
 | فيش جنائي مستعجل (صحيفة حالة جنائية) | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/14) |
 
-### جوازات وهجرة · Passports & immigration (4)
+#### جوازات وهجرة (4)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
-| جواز سفر مميكن جديد | ٧٠٥ جنيه | [افتح](https://moi.gov.eg/passports/home/getpassport) |
-| جواز سفر عاجل (تسليم يوم العمل التالي) | ٧٠٥ جنيه + ١٠٠ جنيه مقابل الخدمة العاجلة | [افتح](https://moi.gov.eg/passports/home/getpassport) |
-| جواز سفر مميز (نفس اليوم) | ٧٠٥ جنيه + ٥٠٠ جنيه مقابل الخدمة المميزة | [افتح](https://moi.gov.eg/passports/home/getpassport) |
-| جواز سفر بدل فاقد أو تالف | ١١٥٥ جنيه | [افتح](https://moi.gov.eg/passports/home/getpassport) |
+| جواز سفر مميكن جديد | 705 جنيه ✓ | [افتح](https://moi.gov.eg/passports/home/getpassport) |
+| جواز سفر عاجل (تسليم يوم العمل التالي) | 705 جنيه + 100 جنيه مقابل الخدمة العاجلة ✓ | [افتح](https://moi.gov.eg/passports/home/getpassport) |
+| جواز سفر مميز (نفس اليوم) | 705 جنيه + 500 جنيه مقابل الخدمة المميزة ✓ | [افتح](https://moi.gov.eg/passports/home/getpassport) |
+| جواز سفر بدل فاقد أو تالف | 1155 جنيه ✓ | [افتح](https://moi.gov.eg/passports/home/getpassport) |
 
-### مرور ورخص · Traffic & licences (8)
+#### مرور ورخص (8)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
@@ -70,7 +149,7 @@
 | شهادة براءة ذمة من المخالفات المرورية | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/92) |
 | دفع مخالفات المرور إلكترونيًا | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/91) |
 
-### شهر عقاري وتوثيق · Notary & real estate (11)
+#### شهر عقاري وتوثيق (11)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
@@ -86,7 +165,7 @@
 | عقد بيع سيارة موثق | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/151) |
 | عقد إيجار موثق | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/138) |
 
-### قضاء وأحكام · Courts & judgments (5)
+#### قضاء وأحكام (5)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
@@ -96,162 +175,110 @@
 | شهادة واقع الجدول | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/96) |
 | قرار وصاية | غير مؤكد | [افتح](https://www.khadamatmisr.gov.eg/node/98) |
 
-### تصديقات الخارجية · Foreign Ministry attestation (1)
+#### تصديقات الخارجية (1)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
-| تصديق وزارة الخارجية على المستندات | ١١٥ جنيه للتصديق العادي و٤١٠ جنيه للتصديق التجاري | [افتح](https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure) |
+| تصديق وزارة الخارجية على المستندات | 115 جنيه للتصديق العادي و410 جنيه للتصديق التجاري ✓ | [افتح](https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure) |
 
-### عمل وتصاريح · Work permits (2)
+#### عمل وتصاريح (2)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
-| تصريح عمل للأجانب | ١٠٠٠ جنيه لجميع الأجانب بصفة عامة | [افتح](https://www.manpower.gov.eg/Foreignworkpermits.html) |
-| تجديد تصريح عمل للأجانب | ١٠٠ جنيه لجميع الأجانب (٥٠ جنيه لرعايا الدول العربية) + ٤١٠٠ جنيه ضريبة نوعية ودمغات | [افتح](https://www.manpower.gov.eg/Foreignworkpermits.html) |
+| تصريح عمل للأجانب | 1000 جنيه لجميع الأجانب بصفة عامة ✓ | [افتح](https://www.manpower.gov.eg/Foreignworkpermits.html) |
+| تجديد تصريح عمل للأجانب | 100 جنيه لجميع الأجانب (50 جنيه لرعايا الدول العربية) + 4100 جنيه ضريبة نوعية ودمغات ✓ | [افتح](https://www.manpower.gov.eg/Foreignworkpermits.html) |
 
-### ضرائب · Taxes (1)
+#### ضرائب (1)
 
 | الخدمة | الرسوم | الصفحة الرسمية |
 | --- | --- | --- |
 | البطاقة الضريبية | غير مؤكد | [افتح](https://www.eta.gov.eg/) |
 
----
-
-## ٢) الميزات اللي في البناء
-
-**أوراقك**
-- تضيف ورقة وتعدّلها وتحذفها، ونوعها من نفس الـ٤٤ خدمة.
-- **تاريخان لكل ورقة:** تاريخ الإصدار وتاريخ الانتهاء، والاتنين بيتاخدوا من كالندر جوه التطبيق، مفيش كتابة تاريخ بالإيد.
-- الورقة الواحدة ليها اسم/وصف اختياري لو عندك أكتر من ورقة من نفس النوع.
-- قائمة الأوراق مرتبة بتاريخ الانتهاء، وكل ورقة معاها عدّاد الأيام الباقية أو المنتهية.
-- العدّاد بالعربي المظبوط: «تنتهي النهارده» · «تنتهي بكرة» · «باقي يومين» · «باقي ٣ أيام» · «باقي ١١ يوم»، والمنتهي بيتعكس بنفس القاعدة («انتهت إمبارح» · «منتهية من يومين» · «منتهية من ٣ أيام»).
-- تحقق من التاريخ وقت الحفظ: صيغة يوم-شهر-سنة، والانتهاء لازم يكون بعد الإصدار، والتاريخ اللي في الماضي بيتسجّل كمنتهي عادي.
-
-**الخدمات**
-- بحث في الـ٤٤ خدمة بالعربي والإنجليزي (كلمات مفتاحية لكل خدمة في اللغتين).
-- فلتر بالأقسام الثمانية: أحوال مدنية · جوازات وهجرة · مرور ورخص · شهر عقاري وتوثيق · قضاء وأحكام · تصديقات الخارجية · عمل وتصاريح · ضرائب، وزرار «الكل».
-- صفحة الخدمة: المستندات المطلوبة، الرسوم، بتاخد قد إيه، أروح فين، ملاحظات عملية، اللينكات الرسمية، المصدر، وآخر تحديث للبيانات وتاريخ التأكد من اللينكات.
-- في خدمات الجوازات: عنوان الإدارة العامة وملاحظة عن باقي الفروع على صفحة الفروع الرسمية.
-- بلوك «مصر الرقمية» للخدمات اللي بتتخلص أونلاين، ولينك البوابة الرسمية.
-
-**الكالندر**
-- شبكة شهر كاملة، والأيام اللي فيها ورقة بتنتهي متعلّمة.
-- «النهارده» وزرار الرجوع، والضغط على أي يوم بيوريك اللي بينتهي فيه، ولو مفيش حاجة بيقولك.
-- قائمة «اللي جاي» خلال ٣٠ و٦٠ و٩٠ يوم.
-
-**الإشعارات**
-- تنبيه محلي لكل ورقة قبل الانتهاء بـ٣٠ يوم، والإشعار بيقول اسم الورقة والعدّاد والتاريخ.
-- فحص يومي بيشتغل في الخلفية بـWorkManager، وبيقعد شغال بعد إعادة تشغيل الموبايل.
-- قناة إشعارات خاصة، وأيقونة إشعار صغيرة بلون واحد (`ic_stat_awraqi`) بدل أيقونة التطبيق الملوّنة.
-- شاشة إشعارات جوه التطبيق: «غير مقروء»، «تعلّم الكل كمقروء»، وإشعار عند إضافة ورقة وقبل الانتهاء وبعده.
-
-**الإعدادات**
-- اللغة: عربي أو إنجليزي، والتطبيق بيقلب اتجاه الواجهة كله (RTL/LTR) فورًا.
-- المظهر: فاتح · ليلي · حسب النظام، وبيتحفظ وبيتطبق فورًا.
-- تنبيهات الصلاحية: مفتاح تشغيل/إيقاف، وحالة إذن الإشعارات، ولينك مباشر لإعدادات إشعارات النظام لو الإذن مقفول.
-- الخصوصية: ملخص جوه التطبيق ولينك لسياسة الخصوصية الكاملة.
-- عن التطبيق: الإصدار وعدد الخدمات.
-
-**قبل ما تبدأ (أول تشغيل)**
-- شاشة تعريف بتقول إن التطبيق شغال على الجهاز بالكامل ومفيش فيه صلاحية إنترنت.
-- بتشرح الأذون الستة اللي هتشوفها ووظيفة كل واحد، ولينك لسياسة الخصوصية، وبعدها «موافق، ابدأ».
-
-**الصلاحيات**
-- المانيفست بيطلب إذن واحد بس: `POST_NOTIFICATIONS` (أندرويد ١٣+).
-- الأذون التانية اللي بتظهر في التطبيق: `WAKE_LOCK` · `ACCESS_NETWORK_STATE` · `RECEIVE_BOOT_COMPLETED` · `FOREGROUND_SERVICE` · `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`، وكلها بتيجي مع مكتبات أندرويد الرسمية (WorkManager) ومابتفتحش اتصال ولا بتقرا بيانات.
-- مفيش `INTERNET`، ومفيش حساب، ومفيش تتبع ولا تحليلات.
-
-**التخزين والتشفير**
-- الأوراق بتتخزن في `SharedPreferences` مشفّرة AES-GCM 256، والمفتاح متولّد جوه Android Keystore وغير قابل للاستخراج.
-- `allowBackup=false`: مفيش نسخة احتياطية سحابية ولا على سيرفر.
-- اللغة والمظهر والموافقة على شاشة البداية في prefs عادية.
-
----
-
-## ٣) البناء والاختبارات
+## ١٣) البناء والاختبارات
 
 ```bash
+cd android
 export ANDROID_HOME=/path/to/android-sdk
 export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ_KEY_PASS=***
-./gradlew assembleRelease      # Gradle Wrapper 8.9، R8 مفعّل
-./gradlew testDebugUnitTest    # BootTest · AlertsStateTest · DaysTextTest · RenderShotTest
+./gradlew assembleRelease      # Gradle Wrapper 8.9 · R8 مفعّل
+./gradlew testDebugUnitTest    # BootTest · AlertsStateTest · DaysTextTest · BackupTest · RenderShotTest
 ```
 
-المتطلبات: JDK 17 · Android SDK 35 · Build-Tools 35.0.0. مفيش Gradle لازم يكون متثبت.
+**المتطلبات:** JDK 17 · Android SDK 35 · Build-Tools 35.0.0 · AGP 8.6.1 · Kotlin 2.0.21 · Compose BOM 2024.09.03. Gradle نفسه مش لازم يكون متثبت (الـwrapper موجود).
 
-الاختبارات الأربعة: `BootTest` (الإقلاع والبيانات) · `AlertsStateTest` (حالة التنبيهات) · `DaysTextTest` (نصوص العدّاد والجمع) · `RenderShotTest` (٢٣ رسم نهاري/ليلي/RTL).
+**٥ ملفات اختبار:** `BootTest` (بداية التشغيل وتحميل البيانات) · `AlertsStateTest` (حالة التنبيهات) · `DaysTextTest` (نص العدّاد وصيغ الجمع) · `BackupTest` (ترميز النسخة وفكها ودمجها) · `RenderShotTest` (بيرسم شاشات نهاري/ليلي/RTL كأداة معاينة).
 
----
+## ١٤) بنية المستودع
 
-## ٤) خرائط المعمار
+```
+android/                    تطبيق أندرويد (Kotlin + Jetpack Compose)
+├── app/src/main/java/…    ٢٨ ملف Kotlin · ٢٧٧١ سطر
+├── app/src/main/assets/    services.json — ٤٤ خدمة · ٨ فئات
+└── app/src/test/java/…     ٥ ملفات اختبار · ٥١١ سطر
 
-[![نظرة عامة على المعمار](docs/diagrams/awraqi-architecture-overview-en.jpg)](docs/diagrams/awraqi-architecture-overview-en.jpg)
+src/                        تطبيق الويب (PWA): index.html · js/ · css/ · icons/ · sw.js · manifest
+tools/                      build.mjs · sync-android.mjs · check-links.mjs · serve.mjs · shots.mjs
+scripts/deploy.mjs          نشر الويب على Cloudflare Pages
+tests/data.test.mjs         اختبار بيانات الخدمات
+assets/                     ملفات المصدر (لوجو)
+docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INSTALL · ROADMAP · store · screenshots
+```
 
-نظرة عامة على المعمار: من شاشة الدخول لحد الشاشات، وكل حاجة بتشتغل على الجهاز.
+التفصيل الكامل لكل ملف وسطره: [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
 
-[![طبقات المعمار](docs/diagrams/awraqi-architecture-layers-ar.jpg)](docs/diagrams/awraqi-architecture-layers-ar.jpg)
+## ١٥) بصراحة — حدود النسخة دي
 
-طبقات التطبيق: العرض، والحالة، والمنطق، والبيانات، والتخزين، ونظام أندرويد، بنفس ترتيب الكود.
+1. **مفيش تجربة على جهاز لـ0.2.7.** التحقق بالبناء والتوقيع والاختبارات والرسم، مش بتجربة على تليفون.
+2. **الصور في `docs/screenshots/` من 0.2.3** (قبل الوضع الليلي والكالندر) ومحتاجة تتحدّث.
+3. **«آخر مراجعة» فاضي في الـ٤٤ خدمة**، والواجهة بتقول «غير مُراجَع» بصراحة.
+4. **النسخة الاحتياطية مربوطة بالجهاز** (المفتاح في الـKeystore)، فمش بديل عن نسخة تقدر ترجعها على تليفون جديد.
+5. **بيانات الخدمات اتأكدت في 2026-12-25**، والصفحات الرسمية بتتغير — الرقم دليل مش ضمان.
 
-[![مسارات البناء والبيانات والإشعارات](docs/diagrams/awraqi-paths-ar.jpg)](docs/diagrams/awraqi-paths-ar.jpg)
+## ١٦) الترخيص
 
-المسارات الثلاثة: البناء، والبيانات، والإشعارات، من أول خطوة لآخرها.
-
----
-
-## ٥) فهرس الملفات
-
-| الملف | إيه فيه |
-| --- | --- |
-| [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md) | شجرة المشروع، أسطر كل ملف، وتدفّق البيانات والتنبيهات والتخزين |
-| [docs/INSTALL.md](docs/INSTALL.md) | التثبيت والتحديث والأذون والإزالة |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | سجل التغييرات |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | الخطة وحالة كل مرحلة |
-| [docs/PRIVACY.md](docs/PRIVACY.md) · [PRIVACY.html](docs/PRIVACY.html) | سياسة الخصوصية (نفسها منشورة على الصفحة) |
-| [docs/TERMS.md](docs/TERMS.md) | شروط الاستخدام |
-| [docs/CHILD_SAFETY.md](docs/CHILD_SAFETY.md) | سلامة الأطفال |
-| [docs/CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) | مدونة سلوك المساهمين |
-| [docs/RELEASE-SIGNING.md](docs/RELEASE-SIGNING.md) | خطوات التوقيع والبناء للـrelease |
-| [docs/pre-launch-checklist.md](docs/pre-launch-checklist.md) | قائمة التحقق قبل النشر على Google Play |
-| [docs/store-listing.md](docs/store-listing.md) | وصف المتجر وData Safety وتبرير الأذون |
-| [docs/diagrams/](docs/diagrams) | خرائط المعمار |
-| [docs/screenshots/](docs/screenshots) | صور من التطبيق |
-| [LICENSE](LICENSE) | نص GPL-3.0 الكامل |
-
----
-
-## الرخصة
-
-**GNU GPL v3.0** · الكود مفتوح، وأي عمل مشتق موزّع بيفضل بنفس الرخصة مع ذكر المصدر. © 2026 Eslam Hafez.
-بيانات الخدمات متجمّعة من صفحات حكومية منشورة، وكل خدمة جواها مصدرها وتاريخ آخر تحديث.
+GNU GPL v3.0 — الكود مفتوح، والنسخ المشتقة بتفضل تحت نفس الترخيص مع ذكر المصدر. © 2026 Eslam Hafez. بيانات الخدمات مجمّعة من صفحات حكومية منشورة، وكل خدمة معاها مصدرها وتاريخه.
 
 ---
 
 # English
 
-**Awraqi · أوراقي — papers and expiry tracker for Egyptian paperwork.**
+## What it does
 
-An offline Android app that answers one question: what do I need for this document, what does it cost, how long does it take, and where do I go? It also watches your own documents' expiry dates and reminds you before they run out.
+Pick an Egyptian government service and get **the documents it needs, its fee, its duration, where to go, and the link to its official page**. Log your own papers with their expiry dates and the app counts the days left and reminds you a month ahead. Everything stays on the device: no account, no server, no internet permission.
 
-**Download from the [Releases page](https://github.com/eslamhafez1412/Awraqi/releases).**
-Privacy policy: [eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html)
+## Screens
 
-| | |
+| Screen | What it does |
 | --- | --- |
-| **Developer** | **Eslam Hafez** |
-| **Package** | `com.eslam.awraqi` |
-| **Platform** | Android 8.0+ (API 26), target API 35 |
-| **Internet** | No `INTERNET` permission at all; official links open in your browser |
-| **Storage** | On-device only, AES-GCM 256 encrypted with a key in the Android Keystore, `allowBackup=false` |
-| **Licence** | [GNU GPL v3](LICENSE) |
+| **Papers** | Your papers with days left; an expired paper shows a filled "expired" badge and how long ago |
+| **Services** | 44 services, Arabic/English search, category filter |
+| **Service detail** | Documents, fee, duration, authority, notes, official links, source and review date |
+| **Calendar** | A full month with expiry days marked, plus upcoming 30/60/90 days |
+| **Notifications** | Local reminders from your papers, mark all as read |
+| **Settings** | Language · appearance · encrypted backup · alerts · privacy · about |
+| **Add paper** | Type, label, issue and expiry dates **from the in-app calendar** (no typing dates by hand) |
 
-## Services · 44
+## New in 0.2.7
 
-Every service in the app carries the required documents, fee, duration, where to go, practical notes, official links, the source, and the date the data was last updated.
+- **Encrypted backup:** export and import a single file (`AWRAQI-BACKUP-1`, AES-256-GCM), merged by id so nothing duplicates and nothing is lost. The file is readable **on this device only**, because the key lives in this device's Keystore.
+- **Full privacy screen inside the app:** 12 sections in Arabic and English, readable offline, with the published page linked at the end.
+- **A review date per service** (`lastReviewed`), showing "Not reviewed" until a real date exists and "Needs review" once six months pass. All 44 are currently unreviewed, and the app says so.
+- **`ACCESS_NETWORK_STATE` removed** from the merged manifest: the app now ships **five permissions and no network permission at all**.
+- **Text pass:** "علّم الكل كمقروء", a proper back button, Latin digits everywhere (dates, countdown, fees), and a line on the service screen saying the fee is indicative and to confirm at the office.
 
-**Fees:** a number is shown only where the official page publishes one (7 services). The rest read **"Not verified"** (37 services) and you should call 16582 or ask the branch. Durations: 6 services have an officially published duration, the rest are unverified. No service claims a verified fee unless it has one.
+## Permissions — five, no network
 
-### Civil status (12)
+`POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, and the app-internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. **No `INTERNET`** and no `ACCESS_NETWORK_STATE`. Official links open in your browser, and the browser makes the request.
+
+## Fees — what is verified and what is not
+
+**7 services** carry a figure published on an official page and are shown as published, marked official. **37 services** publish no figure, so the app says "Not verified" instead of inventing a number. Traffic services link to the official fee table rather than showing a figure (8 fee-table links). Durations: 6 published, 38 unverified. Every service has at least one official page link (122 links in total, `linksVerifiedAt` 2026-12-25).
+
+## The 44 services
+
+A **✓** next to a fee means it is published on an official page. Everything else is "Not verified" and should be confirmed at the office or on 16582 before you go.
+
+#### Civil status (12)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
@@ -268,16 +295,16 @@ Every service in the app carries the required documents, fee, duration, where to
 | Divorce certificate | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/30) |
 | Criminal record certificate (urgent) | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/14) |
 
-### Passports & immigration (4)
+#### Passports & immigration (4)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
-| New machine-readable passport | EGP 705 | [Open](https://moi.gov.eg/passports/home/getpassport) |
-| Urgent passport (next working day) | EGP 705 + EGP 100 urgent service | [Open](https://moi.gov.eg/passports/home/getpassport) |
-| Premium passport (same day) | EGP 705 + EGP 500 premium service | [Open](https://moi.gov.eg/passports/home/getpassport) |
-| Passport replacement (lost or damaged) | EGP 1,155 | [Open](https://moi.gov.eg/passports/home/getpassport) |
+| New machine-readable passport | EGP 705 ✓ | [Open](https://moi.gov.eg/passports/home/getpassport) |
+| Urgent passport (next working day) | EGP 705 + EGP 100 urgent service ✓ | [Open](https://moi.gov.eg/passports/home/getpassport) |
+| Premium passport (same day) | EGP 705 + EGP 500 premium service ✓ | [Open](https://moi.gov.eg/passports/home/getpassport) |
+| Passport replacement (lost or damaged) | EGP 1,155 ✓ | [Open](https://moi.gov.eg/passports/home/getpassport) |
 
-### Traffic & licences (8)
+#### Traffic & licences (8)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
@@ -290,7 +317,7 @@ Every service in the app carries the required documents, fee, duration, where to
 | Traffic fines clearance certificate | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/92) |
 | Pay traffic fines online | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/91) |
 
-### Notary & real estate (11)
+#### Notary & real estate (11)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
@@ -306,7 +333,7 @@ Every service in the app carries the required documents, fee, duration, where to
 | Notarised car sale contract | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/151) |
 | Notarised lease contract | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/138) |
 
-### Courts & judgments (5)
+#### Courts & judgments (5)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
@@ -316,88 +343,59 @@ Every service in the app carries the required documents, fee, duration, where to
 | Court schedule certificate (case status) | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/96) |
 | Guardianship order | Not verified | [Open](https://www.khadamatmisr.gov.eg/node/98) |
 
-### Foreign Ministry attestation (1)
+#### Foreign Ministry attestation (1)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
-| Foreign Ministry attestation of documents | EGP 115 for standard attestation, EGP 410 for commercial | [Open](https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure) |
+| Foreign Ministry attestation of documents | EGP 115 for standard attestation, EGP 410 for commercial ✓ | [Open](https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure) |
 
-### Work permits (2)
+#### Work permits (2)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
-| Work permit for foreigners | EGP 1,000 for all foreigners in general | [Open](https://www.manpower.gov.eg/Foreignworkpermits.html) |
-| Work permit renewal for foreigners | EGP 100 for all foreigners (EGP 50 for Arab nationals) + EGP 4,100 specific tax and stamps | [Open](https://www.manpower.gov.eg/Foreignworkpermits.html) |
+| Work permit for foreigners | EGP 1,000 for all foreigners in general ✓ | [Open](https://www.manpower.gov.eg/Foreignworkpermits.html) |
+| Work permit renewal for foreigners | EGP 100 for all foreigners (EGP 50 for Arab nationals) + EGP 4,100 specific tax and stamps ✓ | [Open](https://www.manpower.gov.eg/Foreignworkpermits.html) |
 
-### Taxes (1)
+#### Taxes (1)
 
 | Service | Fee | Official page |
 | --- | --- | --- |
 | Tax card | Not verified | [Open](https://www.eta.gov.eg/) |
 
-## What is in the build
-
-**Your papers**
-- Add, edit and delete papers; the type comes from the same 44 services.
-- **Two date fields per paper:** issue date and expiry date, both picked from an in-app calendar. No typed dates.
-- An optional name/label when you hold more than one paper of the same type.
-- The list is sorted by expiry date and each paper shows its remaining or elapsed days.
-- Correct Arabic plurals in the countdown: expires today, expires tomorrow, 2 days left, 3 to 10 days, 11+ days, with the same rule for expired papers.
-- Date validation on save: DD-MM-YYYY, expiry must be after issue, and a past date is recorded as expired.
-
-**Services**
-- Search across all 44 services in Arabic and English, with per-service keywords in both languages.
-- Filter by the eight categories, plus an "All" chip.
-- Service screen: required documents, fee, duration, where to go, practical notes, official links, source, and when the data and links were last checked.
-- Passport services include the head office address and a pointer to the official branches page.
-- An Egypt Digital Portal block for services that can be finished online.
-
-**Calendar**
-- A full month grid with the days that have a paper expiring marked.
-- Today and back navigation, tap any day to see what expires on it.
-- A "coming up" list for the next 30, 60 and 90 days.
-
-**Notifications**
-- A local reminder for each paper 30 days before it expires, naming the paper, the countdown and the date.
-- A daily background check through WorkManager that survives a phone restart.
-- Its own notification channel and a white monochrome small icon (`ic_stat_awraqi`).
-- An in-app notifications screen with unread state, mark all as read, and notices for added, expiring and expired papers.
-
-**Settings**
-- Language: Arabic or English, flipping the whole interface direction (RTL/LTR) immediately.
-- Appearance: light, dark or system, saved and applied at once.
-- Expiry alerts: on/off switch, notification permission state, and a direct link to the system notification settings when the permission is off.
-- Privacy: a short in-app summary and a link to the full policy.
-- About: version and service count.
-
-**First run**
-- A disclosure screen stating that the app runs entirely on the device with no internet permission.
-- It explains the six permissions you will see and what each one does, links the privacy policy, and ends with "Agree and start".
-
-**Permissions**
-- The manifest requests one permission: `POST_NOTIFICATIONS` (Android 13+).
-- The others shown in the app, `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE` and `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, come from official Android libraries (WorkManager) and open no connection.
-- No `INTERNET`, no account, no tracking, no analytics.
-
-**Storage and encryption**
-- Papers are stored in `SharedPreferences`, encrypted AES-GCM 256 with a key generated in the Android Keystore and not extractable.
-- `allowBackup=false`: no cloud or server copy.
-- Language, appearance and the first-run agreement live in plain preferences.
-
 ## Build and tests
 
 ```bash
+cd android
 export ANDROID_HOME=/path/to/android-sdk
 export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ_KEY_PASS=***
 ./gradlew assembleRelease      # Gradle Wrapper 8.9, R8 on
-./gradlew testDebugUnitTest    # BootTest, AlertsStateTest, DaysTextTest, RenderShotTest
+./gradlew testDebugUnitTest    # BootTest, AlertsStateTest, DaysTextTest, BackupTest, RenderShotTest
 ```
 
-Requirements: JDK 17, Android SDK 35, Build-Tools 35.0.0. Gradle itself does not need to be installed.
+JDK 17, Android SDK 35, Build-Tools 35.0.0, AGP 8.6.1, Kotlin 2.0.21, Compose BOM 2024.09.03. Gradle itself does not need to be installed.
 
-Four test files: `BootTest` (startup and data), `AlertsStateTest` (alert state), `DaysTextTest` (countdown wording and plurals), `RenderShotTest` (23 renders across day, night and RTL).
+## Storage and encryption
+
+Papers are stored as AES-GCM 256 ciphertext in `SharedPreferences` under a 256-bit key generated in the Android Keystore and marked non-extractable. `allowBackup=false`: no cloud or server copy. Clearing the app's data clears the key with it, so recovery is impossible.
+
+## Structure
+
+```
+android/    the Android app (Kotlin + Compose): 28 Kotlin files, 2771 lines, 5 test files, 511 lines
+src/        the web app (PWA): index.html, js/, css/, icons/, sw.js, manifest
+tools/      build, sync-android, check-links, serve, shots
+docs/       CHANGELOG, PRIVACY, TERMS, INSTALL, ROADMAP, store assets, screenshots
+```
+
+Full per-file map: [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
+
+## Honest limits
+
+1. **0.2.7 has not been through a device pass.** It is verified by build, signature, tests and renders.
+2. **The screenshots in `docs/screenshots/` are from 0.2.3** and need re-shooting.
+3. **The backup is device-bound**, so it is protection against an accidental delete, not against losing the phone.
+4. **Service data was checked on 2026-12-25.** Official pages change; a figure here is a guide, not a guarantee.
 
 ## Licence
 
-**GNU GPL v3.0.** The source is open; distributed derivatives stay under the same licence with attribution. © 2026 Eslam Hafez.
-Service data is compiled from published government pages, and each service carries its own source and last-updated date.
+GNU GPL v3.0. The source is open, and distributed derivatives stay under the same licence with attribution. © 2026 Eslam Hafez. Service data is compiled from published government pages, and each service carries its own source and date.

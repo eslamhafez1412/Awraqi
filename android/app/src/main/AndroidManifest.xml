@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- مفيش صلاحية INTERNET نهائيًا: التطبيق شغال أوفلاين بالكامل -->
+    <!-- إشعارات محلية بس: إذن الإشعارات (أندرويد ١٣+) عشان التنبيهات تظهر -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WorkManager بيضيف ACCESS_NETWORK_STATE من مكتبته، وإحنا مش بنستخدم أي حاجة شبكة:
+         مفيش ConnectivityManager ولا NetworkCallback ولا أي constraint على الشبكة في الشغل.
+         بنشيلها من المانيفست المدموج عشان التطبيق يفضل بلا أي صلاحية شبكة. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Awraqi">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Awraqi.Starting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

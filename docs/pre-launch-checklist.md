@@ -1,6 +1,6 @@
 # قائمة التحقق النهائية قبل النشر (Pre-Launch Checklist) — أوراقي
 
-المطوّر: Eslam Hafez · معرّف الحزمة: `com.eslam.awraqi` · اسم التطبيق: أوراقي / Awraqi · الإصدار: 0.2.6 (versionCode 10)
+المطوّر: Eslam Hafez · معرّف الحزمة: `com.eslam.awraqi` · اسم التطبيق: أوراقي / Awraqi · الإصدار: 0.2.7 (versionCode 11)
 
 ## 1. الإعدادات التقنية والبرمجية (Android Studio)
 
@@ -36,7 +36,7 @@
 
 • **نموذج أمان البيانات (Data Safety).** التطبيق **مابيجمعش ومابيشاركش أي بيانات**. اختَر "No" على أسئلة الجمع والمشاركة، و**NONE** لكل أنواع البيانات. مفيش `INTERNET`، ومفيش SDK إعلانات أو تحليلات، فالاختيار ده متطابق مع المانيفست ومع سياسة الخصوصية.
 
-• **إفصاح الصلاحيات.** أوراقي مش بيستخدم `QUERY_ALL_PACKAGES` ولا `MANAGE_EXTERNAL_STORAGE` ولا أي صلاحية حساسة محتاجة إفصاح مميز (Prominent Disclosure). الستة أذون اللي في الـAPK كلها لتنبيهات محلية وشرحها في `docs/store-listing.md` قسم ٥.
+• **إفصاح الصلاحيات.** أوراقي مش بيستخدم `QUERY_ALL_PACKAGES` ولا `MANAGE_EXTERNAL_STORAGE` ولا أي صلاحية حساسة محتاجة إفصاح مميز (Prominent Disclosure). الخمسة أذون اللي في الـAPK كلها لتنبيهات محلية وشرحها في `docs/store-listing.md` قسم ٥.
 
 • **رابط سياسة الخصوصية.** لازم يكون عام، بيفتح من غير تسجيل دخول، وفيه اسم التطبيق «أوراقي (Awraqi)» وبريد الدعم. النص الجاهز: `docs/PRIVACY.html` و`docs/PRIVACY.md`. **مهم:** صفحة `https://awraqi-35n.pages.dev/privacy` الحالية بتاعة **نسخة الويب** (بتتكلم عن `localStorage` في المتصفح)، فمتحطهاش كرابط سياسة الأندرويد؛ انشر `docs/PRIVACY.html` على رابط عام (GitHub Pages من نفس الريبو) وحطه في الـConsole.
 

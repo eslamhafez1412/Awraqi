@@ -1,0 +1,11 @@
+import puppeteer from "puppeteer-core";
+const SITE = "https://awraqi-35n.pages.dev/";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
+const p = await b.newPage();
+const external = new Set();
+p.on("request", (r) => { const u = new globalThis.URL(r.url()); if (u.origin !== "https://awraqi-35n.pages.dev") external.add(r.url()); });
+await p.goto(SITE, { waitUntil: "networkidle2" });
+await p.goto(SITE + "#/services", { waitUntil: "networkidle2" });
+await p.goto(SITE + "#/service/passport-new", { waitUntil: "networkidle2" });
+console.log(JSON.stringify({ externalRequests: [...external] }, null, 2));
+await b.close();

@@ -1,0 +1,16 @@
+import puppeteer from "puppeteer-core";
+const SITE = "https://awraqi-35n.pages.dev/";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 400, height: 860, isMobile: true, hasTouch: true });
+await p.goto(SITE, { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 2000));
+const ar = await p.$eval("#build-info", (e) => e.textContent);
+await p.screenshot({ path: "/downloads/aw3-footer-ar.png" });
+await p.click("#btn-lang");
+await new Promise((r) => setTimeout(r, 700));
+const en = await p.$eval("#build-info", (e) => e.textContent);
+await p.screenshot({ path: "/downloads/aw3-footer-en.png" });
+const build = await p.evaluate(async () => (await fetch("./build.json", { cache: "no-store" })).json());
+console.log(JSON.stringify({ ar, en, build }, null, 2));
+await b.close();
