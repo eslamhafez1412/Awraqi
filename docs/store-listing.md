@@ -3,11 +3,11 @@
 Developer: Eslam Hafez  
 Package: `com.eslam.awraqi`  
 License: GNU GPL v3  
-Privacy Policy: https://github.com/eslamhafez1412/Awraqi/blob/main/docs/PRIVACY.md  
+Privacy Policy: https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html  
 Privacy contact: eeslamhafez@gmail.com  
 Version: 0.2.7 (versionCode 11)
 
-> **ملاحظة عن رابط الخصوصية:** الرابط اللي فوق هو نص سياسة **تطبيق الأندرويد** وهو عام ويفتح من غير تسجيل دخول. صفحة `https://awraqi-35n.pages.dev/privacy` بتاعة **نسخة الويب** (بتتكلم عن `localStorage`)، فمتحطهاش في الـConsole. الأفضل تنشر `docs/PRIVACY.html` على GitHub Pages وتحط رابطه.
+> **ملاحظة عن رابط الخصوصية:** الرابط اللي فوق هو نص سياسة **تطبيق الأندرويد** منشور على GitHub Pages، عام وبيفتح من غير تسجيل دخول، ونفس النص موجود في المستودع في `docs/PRIVACY.md` و`docs/PRIVACY.html`. صفحة `https://awraqi-35n.pages.dev/privacy` بتاعة **نسخة الويب** (بتتكلم عن `localStorage`)، فمتحطهاش في الـConsole.
 
 ## 1) Google Play Listing — English
 
