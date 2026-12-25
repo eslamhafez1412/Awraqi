@@ -1,21 +1,27 @@
 # صور التطبيق — App screenshots
 
-الصور دي من تليفون المستخدم، التطبيق شغال عليه فعليًا (أندرويد، ٢٥ ديسمبر ٢٠٢٦).
+صور 0.2.7 مرسومة من الاختبارات (`RenderShotTest`) على نفس المقاسات، عربي RTL وإنجليزي LTR، نهاري وليلي.
 
-All images are real device screenshots, taken on 25 December 2026.
+Screenshots of 0.2.7, rendered by `RenderShotTest` in both directions and both themes.
 
-| الملف / File | الشاشة / Screen | اللغة | المقاس |
-| --- | --- | --- | --- |
-| `01-papers-ar.jpg` | أوراقي — الحالة الفاضية / My papers, empty state | عربي RTL | 1080 × 2400 |
-| `02-services-ar.jpg` | الخدمات + البحث والفئات / Services with search and categories | عربي RTL | 1080 × 2400 |
-| `03-services-en.jpg` | الخدمات بالإنجليزي / Services, English | English LTR | 1080 × 2400 |
-| `04-calendar-ar.jpg` | الكالندر + «اللي جاي» / Calendar and look-ahead | عربي RTL | 1080 × 2400 |
-| `05-settings-ar.jpg` | الإعدادات / Settings | عربي RTL | 1080 × 2400 |
-| `06-settings-en.jpg` | الإعدادات بالإنجليزي / Settings, English | English LTR | 1080 × 2400 |
+| الملف / File | الشاشة / Screen |
+| --- | --- |
+| `01-papers-ar.png` | أوراقي / My papers |
+| `02-services-ar.png` | الخدمات / Services |
+| `03-services-en.png` | الخدمات بالإنجليزي / Services, English |
+| `04-detail-ar.png` | تفاصيل الخدمة / Service detail |
+| `05-detail-en.png` | تفاصيل الخدمة بالإنجليزي / Service detail, English |
+| `06-calendar-ar.png` | الكالندر / Calendar |
+| `07-settings-ar.png` | الإعدادات / Settings |
+| `08-settings-en.png` | الإعدادات بالإنجليزي / Settings, English |
+| `09-privacy-ar.png` | الخصوصية / Privacy |
+| `10-privacy-en.png` | الخصوصية بالإنجليزي / Privacy, English |
+| `11-notifications-ar.png` | الإشعارات / Notifications |
+| `12-night-papers-ar.png` | أوراقي بالوضع الليلي / Papers, night |
+| `13-night-settings-ar.png` | الإعدادات بالوضع الليلي / Settings, night |
 
-**مقاس موحّد:** كل الصور ارتفاعها ٢٤٠٠ بكسل وعرضها ١٠٨٠، من غير أي قص. مفيش حاجة اتقصّت ومفيش letterbox محتاج.
+## أرشيف — Archive
 
-> **مهم:** الصور دي من إصدار **0.2.3**، قبل تحسين الشكل في **0.2.4** (الهيدر، الكروت، التبويبات، وشاشة الإعدادات بالـSwitch الجديد). يعني شكل شاشة الإعدادات في الصور **مش** الشكل الحالي. أول ما توصل صور من 0.2.4 هتتحط مكانها.
-> **Note:** these are **0.2.3** screenshots, taken before the **0.2.4** visual polish. The Settings screen shown here is **not** the current layout.
+`archive-0.2.3/` فيه الصور الست القديمة (JPG) من 0.2.3، محفوظة زي ما هي.
 
-**ناقص:** شاشة تفاصيل الخدمة، شاشة الإشعارات، شاشة البداية، وشاشة الصلاحيات. لما تتوفر صور ليهم هتتضاف بنفس الترقيم (`07-…` وهكذا).
+`archive-0.2.3/` keeps the six older JPG screenshots from 0.2.3, untouched.

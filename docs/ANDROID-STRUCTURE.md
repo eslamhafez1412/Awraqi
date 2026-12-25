@@ -2,7 +2,7 @@
 
 الإصدار 0.2.7 (versionCode 11) · آخر تحديث: ٢٥ ديسمبر ٢٠٢٦
 
-**٢٨ ملف كود في التطبيق + ٥ ملف اختبار · ٢٧٧١ سطر في التطبيق و٥١١ في الاختبارات.** الأرقام دي من `wc -l` على المصدر الفعلي.
+**٢٩ ملف كود في التطبيق + ٥ ملف اختبار · ٣٠٧٤ سطر في التطبيق و٦٢٣ في الاختبارات.** الأرقام دي من `wc -l` على المصدر الفعلي.
 
 ---
 
@@ -19,12 +19,12 @@ android/                                               مشروع Gradle مست�
         ├── main/
         │   ├── AndroidManifest.xml                    ٥ أذون · من غير INTERNET ولا ACCESS_NETWORK_STATE
         │   ├── assets/services.json                   ٤٤ خدمة · ٨ فئات (نسخة مولّدة من مصدر الويب)
-        │   ├── java/com/eslam/awraqi/                 ٢٨ ملف Kotlin (الجدول تحت)
+        │   ├── java/com/eslam/awraqi/                 ٢٩ ملف Kotlin (الجدول تحت)
         │   └── res/                                   ١٥ ملف/فولدر موارد (خط Cairo، أيقونات، ألوان)
-        └── test/java/com/eslam/awraqi/                ٥ ملفات اختبار (٥١١ سطر)
+        └── test/java/com/eslam/awraqi/                ٥ ملفات اختبار (٦٢٣ سطر)
 ```
 
-**الإجمالي: ٣٣ ملف Kotlin · ٣٢٨٢ سطر** · أكبر ملف في التطبيق `SettingsScreen.kt` (٢٢٣ سطر)، وأكبر ملف اختبار `RenderShotTest.kt` (٣٤٨ سطر).
+**الإجمالي: ٣٤ ملف Kotlin · ٣٦٩٧ سطر** · أكبر ملف في التطبيق `SettingsScreen.kt` (٣٢٣ سطر)، وأكبر ملف اختبار `RenderShotTest.kt` (٣٥٣ سطر).
 
 ---
 
@@ -33,14 +33,15 @@ android/                                               مشروع Gradle مست�
 | الملف | المسار | الأسطر | وظيفته |
 | --- | --- | ---: | --- |
 | `MainActivity.kt` | root | ٥٨ | نقطة البداية: تحميل البيانات، جدولة التنبيهات، اتجاه اللغة، تحميل المظهر، أشرطة النظام، وربط `App()` |
-| `Strings.kt` | root | ١٧١ | كائن `S`: كل نصوص الواجهة عربي/إنجليزي في مكان واحد |
+| `Strings.kt` | root | ١٨٩ | كائن `S`: كل نصوص الواجهة عربي/إنجليزي في مكان واحد |
 | `Alerts.kt` | alerts | ٧٦ | قناة الإشعارات + فحص الحالة + `CheckWorker` + الجدولة اليومية |
 | `NoticeStore.kt` | alerts | ٧٦ | الإشعارات المخزّنة وحالة مقروء/غير مقروء |
 | `SettingsSupport.kt` | alerts | ٤٧ | `notificationsAllowed` + فتح إعدادات النظام + `appVersion` |
 | `Models.kt` | data | ٦٨ | `Link` · `Service` · `Category` · `Paper` · `Notice` وأنواع الأوراق |
 | `Repo.kt` | data | ٦٥ | قراءة `assets/services.json` وتحويله لخدمات وفئات |
-| `Backup.kt` | storage | ٨٨ | تصدير/استيراد نسخة مشفّرة (`AWRAQI-BACKUP-1`) ودمج بالـid من غير تكرار |
-| `Store.kt` | storage | ٩٩ | `SharedPreferences` + AES-GCM 256 + Android Keystore + اللغة/الموافقة/المظهر |
+| `Backup.kt` | storage | ٢٠٠ | نسخة احتياطية `AWRAQI-BACKUP-2`: PBKDF2-HMAC-SHA256 (210,000) + مِلح لكل ملف + AES-256-GCM، ودمج بالـid |
+| `RecoveryKey.kt` | storage | ٥٦ | مفتاح الاسترجاع: 32 بايت عشوائية، Crockford Base32 (52 حرف)، تطبيع وتحقق |
+| `Store.kt` | storage | ١١٦ | `SharedPreferences` + AES-GCM 256 + Android Keystore + اللغة/الموافقة/المظهر + مفتاح الاسترجاع مشفّر |
 | `Theme.kt` | theme | ١٢٥ | بالِت فاتح/ليلي + `ThemeMode` + خط Cairo + Typography |
 | `App.kt` | ui | ٢٠٣ | التنقّل والشريط السفلي وربط الشاشات |
 | `AppHeader.kt` | ui | ٧٦ | الهيدر: لوجو، اسم، وصف، جرس بعدد غير المقروء |
@@ -57,14 +58,14 @@ android/                                               مشروع Gradle مست�
 | `Section.kt` | ui | ٤٧ | كارت القسم (عنوان صغير + أيقونة + إمكانية حدود تحذيرية) |
 | `ServicesChips.kt` | ui | ٣٣ | شرائح الفئات الثمانية |
 | `ServicesScreen.kt` | ui | ٩٠ | بحث عربي/إنجليزي + شرائح الفئات + قايمة الخدمات |
-| `SettingsScreen.kt` | ui | ٢٢٣ | اللغة · المظهر · النسخة الاحتياطية · التنبيهات · الخصوصية · عن التطبيق |
+| `SettingsScreen.kt` | ui | ٣٢٣ | اللغة · المظهر · النسخة الاحتياطية ومفتاح الاسترجاع · التنبيهات · الخصوصية · عن التطبيق |
 | `SplashScreen.kt` | ui | ٣٤ | شاشة البداية |
 | `Util.kt` | util | ٧٣ | `daysLeft` · `daysText` (قواعد العدّاد) · تنسيق التاريخ · `normalize` للبحث · `openUrl` |
 | `AlertsStateTest.kt` | test | ٤٤ | حالة التنبيهات |
-| `BackupTest.kt` | test | ٤٤ | النسخة الاحتياطية: الترميز والفك والدمج |
+| `BackupTest.kt` | test | ١٥١ | ١٢ اختبار للنسخة الاحتياطية: فتح على جهاز تاني، مفتاح غلط، المِلح، الهيدر، الدمج |
 | `BootTest.kt` | test | ٣٧ | بداية التشغيل وتحميل البيانات |
 | `DaysTextTest.kt` | test | ٣٨ | نصوص العدّاد وصيغ الجمع |
-| `RenderShotTest.kt` | test | ٣٤٨ | بيرسم شاشات نهاري/ليلي/RTL (أداة معاينة مش اختبار قبض) |
+| `RenderShotTest.kt` | test | ٣٥٣ | بيرسم شاشات نهاري/ليلي/RTL (أداة معاينة مش اختبار قبض) |
 
 ---
 
@@ -100,32 +101,35 @@ Store.save(papers) → JSON → AES/GCM/NoPadding → SharedPreferences("awraqi"
                                   ▲ مفتاح ٢٥٦-بت من AndroidKeyStore (alias "awraqi_papers_key"، غير قابل للاستخراج)
 
 Store.load(papers) → نفس المفتاح → فك التشفير → List<Paper>
-الإعدادات (lang · agreed · theme_mode) قيم عادية في نفس الـSharedPreferences.
-مسح بيانات التطبيق = مسح الملف + المفتاح = استرجاع مستحيل.
+مفتاح الاسترجاع نفسه بيتخزن مشفّر بمفتاح الـKeystore في نفس التفضيلات.
+الإعدادات (lang · agreed · theme_mode) قيم عادية.
+مسح بيانات التطبيق = مسح الملف + المفتاح = استرجاع مستحيل من غير ملف نسخة احتياطية ومفتاح الاسترجاع.
 ```
 
-## ٦) تدفّق النسخة الاحتياطية (جديد في 0.2.7)
+## ٦) تدفّق النسخة الاحتياطية (`AWRAQI-BACKUP-2`)
 
 ```
-SettingsScreen → «تصدير» → SAF (المستخدم بيختار مكان الملف)
-   → Backup.exportTo(uri, papers) → Store.backupKey() (نفس مفتاح الجهاز)
-   → MAGIC "AWRAQI-BACKUP-1" + طول الـIV + IV + ciphertext (AES-256-GCM)
+تصدير: SettingsScreen → SAF (المستخدم بيختار المكان)
+   مفتاح الاسترجاع (32 بايت، 52 حرف Crockford Base32، بيتولّد مرة واحدة)
+   → PBKDF2-HMAC-SHA256(mفتاح الاسترجاع, مِلح 16 بايت لكل ملف, 210,000 دورة) → مفتاح AES-256
+   → AES-256-GCM على سطور الأوراق (id \t type \t label \t issued \t expiry)
+   → ملف: MAGIC "AWRAQI-BACKUP-2" + kdfId + iterations + saltLen + salt + ivLen + iv + ciphertext
 
-«استيراد» → Backup.importFrom(uri) → decode → Backup.merge(الموجود, الوارد) بالـid
-   → الموجود بيفضل زي ما هو، والناقص بس بيتضاف → Store.save()
+استيراد: المستخدم بيكتب مفتاح الاسترجاع → نفس الاشتقاق بالملح اللي في الملف
+   → فك التشفير → Backup.merge بالـid (الموجود بيفضل، والناقص بس بيتضاف) → Store.save()
+
+يعني الملف بيفتح على تليفون تاني، وبعد مسح بيانات التطبيق — طالما معاك مفتاح الاسترجاع.
 ```
-
-**قيد حقيقي:** المفتاح اللي بيشفّر الملف هو نفسه مفتاح الجهاز في الـKeystore. يعني الملف بيتقرا على نفس الجهاز بس؛ لو التليفون ضاع أو بيانات التطبيق اتمسحت، المفتاح بيروح معاه والملف مش هيتفك على جهاز تاني. النسخة دي بتحمي من مسح بالغلط، مش من فقدان الجهاز.
 
 ## ٧) بصراحة
 
-1. **R8 مفعّل** بـ٥ قواعد keep؛ التحقق من النسخة المصغّرة هيكلي، ومفيش تجربة على جهاز لـ0.2.7.
+1. **R8 مفعّل** بـ٥ قواعد keep؛ التحقق من النسخة المصغّرة هيكلي، والـAPK المنشور (v0.2.7) لسه ما عدّاش تجربة واسعة على أجهزة.
 2. **`strings.xml` فيه سطر واحد**؛ كل النصوص في `Strings.kt`.
 3. **`services.json` نسختين فيزيائيًا** (مصدر الويب `src/data/` + نسخة الأندرويد) والمزامنة بسكربت `tools/sync-android.mjs --check`.
 4. **أشرطة النظام على أندرويد ١٥** لسه معتمدة على واجهات deprecated.
-5. **`RenderShotTest` أداة معاينة** مش اختبار قبض بصري (مابيفشلش لو الشكل اتغيّر).
+5. **`RenderShotTest` أداة معاينة** مش اختبار قبض بصري.
 6. **`lastReviewed` فاضي في كل الـ٤٤ خدمة**، فشاشة الخدمة بتقول «آخر مراجعة: غير مُراجَع».
 
 ## ٨) English summary
 
-28 Kotlin files in the app (2771 lines) plus 5 test files (511 lines); the largest app file is `SettingsScreen.kt` at 223 lines. Layers: `data` (models + JSON repository), `storage` (AES-GCM over the Android Keystore inside SharedPreferences, plus the single-file encrypted backup format `AWRAQI-BACKUP-1`), `alerts` (channel, daily WorkManager check, notice store, notification-state helpers), `theme` (light/dark palette, `ThemeMode`, Cairo at two weights), `util`, and `ui` (Compose screens, including the hand-written `AwraqiCalendar` and the 12-section `PrivacyScreen`). The Android project lives in `android/`; the web app it shares its data with lives in `src/` and `tools/`.
+29 Kotlin files in the app (3074 lines) plus 5 test files (623 lines); the largest app file is `SettingsScreen.kt` at 323 lines. Layers: `data` (models + JSON repository), `storage` (AES-GCM over the Android Keystore inside SharedPreferences; the recovery key stored encrypted by that key; and `AWRAQI-BACKUP-2`, a PBKDF2-HMAC-SHA256 (210,000 iterations, per-file 16-byte salt) derived AES-256-GCM backup that opens on another device), `alerts` (channel, daily WorkManager check, notice store), `theme`, `util`, and `ui` (Compose screens, the hand-written `AwraqiCalendar`, the 12-section `PrivacyScreen`). The Android project lives in `android/`; the web app it shares its data with lives in `src/` and `tools/`.

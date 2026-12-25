@@ -67,12 +67,14 @@
 - شاشة إشعارات جوه التطبيق بعدد غير المقروء، و«علّم الكل كمقروء».
 - سويتش التنبيهات بيقرا الحالة الحقيقية (إشعارات النظام + الإذن)، ولو مقفولة بيوديك لإعدادات النظام، والحالة بتتحدّث أول ما ترجع.
 
-## ٧) النسخة الاحتياطية المشفّرة
+## ٧) النسخة الاحتياطية المشفّرة بمفتاح استرجاع
 
-- **تصدير** ملف واحد في المكان اللي تختاره أنت (AES-256-GCM، صيغة `AWRAQI-BACKUP-1`)، و**استيراد** في أي وقت.
+- **مفتاح استرجاع** 32 بايت عشوائية، بيتعرض **52 حرف** في مجموعات من أربعة (Crockford Base32)، وبيتولّد مرة واحدة وبيتخزن **مشفّر** بمفتاح الـKeystore — مش نص صريح.
+- **تصدير:** ملف واحد في المكان اللي تختاره أنت، صيغة `AWRAQI-BACKUP-2`: الهيدر + `kdfId` + عدد الدورات + مِلح 16 بايت لكل ملف + الـIV + ciphertext. المفتاح بيتشتق بـ**PBKDF2-HMAC-SHA256 بعدد 210,000 دورة**، والتشفير **AES-256-GCM**.
+- **استيراد:** التطبيق بيطلب مفتاح الاسترجاع، بيشتق المفتاح بالملح اللي في الملف، وبيفك. **الملف بيفتح على تليفون تاني**، وبعد مسح بيانات التطبيق، وبعد ما التطبيق يتشال ويتنزّل تاني.
 - الدمج بالـid: الموجود على الجهاز بيفضل زي ما هو، والناقص بس بيتضاف — مفيش تكرار ومفيش ضياع.
 
-> **قيد لازم تعرفه:** المفتاح اللي بيشفّر الملف هو نفسه مفتاح الجهاز اللي في Android Keystore، ومش بيتصدّر. يعني الملف **بيتقرا على نفس الجهاز بس**. النسخة دي بتحميك من مسح أو تعديل بالغلط، **مش** من ضياع التليفون أو مسح بيانات التطبيق.
+> **اللي لازم تعرفه:** مفتاح الاسترجاع هو الطريق الوحيد للملف. لو ضاع، الملف مش هيتفك، ومفيش استرجاع من عندنا.
 
 ## ٨) الخصوصية
 
@@ -96,6 +98,7 @@
 
 - الأوراق بتتخزن JSON مشفّر **AES-GCM 256** في `SharedPreferences`، والمفتاح ٢٥٦-بت متولّد جوه **Android Keystore** ومعلّم كغير قابل للاستخراج.
 - `allowBackup=false`: مفيش نسخة سحابية ولا خادم.
+- **مفتاح الاسترجاع** بيتخزن مشفّر بمفتاح الـKeystore في نفس الـ`SharedPreferences`، ومش بيتكتب في أي لوج.
 - اللغة والموافقة والمظهر قيم عادية في نفس الـ`SharedPreferences`.
 - مسح بيانات التطبيق = مسح البيانات + المفتاح = استرجاع مستحيل.
 
@@ -206,15 +209,15 @@ export AQ_KEYSTORE=/path/to/release.jks AQ_STORE_PASS=*** AQ_KEY_ALIAS=awraqi AQ
 
 **المتطلبات:** JDK 17 · Android SDK 35 · Build-Tools 35.0.0 · AGP 8.6.1 · Kotlin 2.0.21 · Compose BOM 2024.09.03. Gradle نفسه مش لازم يكون متثبت (الـwrapper موجود).
 
-**٥ ملفات اختبار:** `BootTest` (بداية التشغيل وتحميل البيانات) · `AlertsStateTest` (حالة التنبيهات) · `DaysTextTest` (نص العدّاد وصيغ الجمع) · `BackupTest` (ترميز النسخة وفكها ودمجها) · `RenderShotTest` (بيرسم شاشات نهاري/ليلي/RTL كأداة معاينة).
+**٥ ملفات اختبار:** `BootTest` (بداية التشغيل وتحميل البيانات) · `AlertsStateTest` (حالة التنبيهات) · `DaysTextTest` (نص العدّاد وصيغ الجمع) · `BackupTest` (١٢ اختبار: فتح على جهاز تاني، مفتاح غلط، المِلح، الهيدر، الدمج) · `RenderShotTest` (بيرسم شاشات نهاري/ليلي/RTL كأداة معاينة).
 
 ## ١٤) بنية المستودع
 
 ```
 android/                    تطبيق أندرويد (Kotlin + Jetpack Compose)
-├── app/src/main/java/…    ٢٨ ملف Kotlin · ٢٧٧١ سطر
+├── app/src/main/java/…    ٢٩ ملف Kotlin · ٣٠٧٤ سطر
 ├── app/src/main/assets/    services.json — ٤٤ خدمة · ٨ فئات
-└── app/src/test/java/…     ٥ ملفات اختبار · ٥١١ سطر
+└── app/src/test/java/…     ٥ ملفات اختبار · ٦٢٣ سطر
 
 src/                        تطبيق الويب (PWA): index.html · js/ · css/ · icons/ · sw.js · manifest
 tools/                      build.mjs · sync-android.mjs · check-links.mjs · serve.mjs · shots.mjs
@@ -251,7 +254,7 @@ docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INS
 1. **مفيش تجربة على جهاز لـ0.2.7.** التحقق بالبناء والتوقيع والاختبارات والرسم، مش بتجربة على تليفون.
 2. **الصور في `docs/screenshots/` من 0.2.3** (قبل الوضع الليلي والكالندر) ومحتاجة تتحدّث.
 3. **«آخر مراجعة» فاضي في الـ٤٤ خدمة**، والواجهة بتقول «غير مُراجَع» بصراحة.
-4. **النسخة الاحتياطية مربوطة بالجهاز** (المفتاح في الـKeystore)، فمش بديل عن نسخة تقدر ترجعها على تليفون جديد.
+4. **مفتاح الاسترجاع مسؤوليتك:** الملف بيفتح بأي تليفون، بس بمفتاح الاسترجاع بس. مفيش مفتاح احتياطي عندنا.
 5. **بيانات الخدمات اتأكدت في 2026-12-25**، والصفحات الرسمية بتتغير — الرقم دليل مش ضمان.
 
 ## ١٧) الترخيص
@@ -280,7 +283,7 @@ Pick an Egyptian government service and get **the documents it needs, its fee, i
 
 ## New in 0.2.7
 
-- **Encrypted backup:** export and import a single file (`AWRAQI-BACKUP-1`, AES-256-GCM), merged by id so nothing duplicates and nothing is lost. The file is readable **on this device only**, because the key lives in this device's Keystore.
+- **Encrypted backup with a recovery key:** export and import a single file (`AWRAQI-BACKUP-2`). The key is derived with PBKDF2-HMAC-SHA256 (210,000 iterations) from a 52-character recovery key over a per-file 16-byte salt, and the payload is AES-256-GCM, so **the file opens on another device**, after clearing app data, or after a reinstall. Merged by id: nothing duplicates and nothing is lost. The recovery key itself is stored encrypted by the Keystore key, never in plain text.
 - **Full privacy screen inside the app:** 12 sections in Arabic and English, readable offline, with the published page linked at the end.
 - **A review date per service** (`lastReviewed`), showing "Not reviewed" until a real date exists and "Needs review" once six months pass. All 44 are currently unreviewed, and the app says so.
 - **`ACCESS_NETWORK_STATE` removed** from the merged manifest: the app now ships **five permissions and no network permission at all**.
@@ -396,12 +399,12 @@ JDK 17, Android SDK 35, Build-Tools 35.0.0, AGP 8.6.1, Kotlin 2.0.21, Compose BO
 
 ## Storage and encryption
 
-Papers are stored as AES-GCM 256 ciphertext in `SharedPreferences` under a 256-bit key generated in the Android Keystore and marked non-extractable. `allowBackup=false`: no cloud or server copy. Clearing the app's data clears the key with it, so recovery is impossible.
+Papers are stored as AES-GCM 256 ciphertext in `SharedPreferences` under a 256-bit key generated in the Android Keystore and marked non-extractable. The recovery key is stored in the same preferences, encrypted by that Keystore key. `allowBackup=false`: no cloud or server copy. Clearing the app's data clears the paper key with it; a backup file plus the recovery key is the only way back.
 
 ## Structure
 
 ```
-android/    the Android app (Kotlin + Compose): 28 Kotlin files, 2771 lines, 5 test files, 511 lines
+android/    the Android app (Kotlin + Compose): 29 Kotlin files, 3074 lines, 5 test files, 623 lines
 src/        the web app (PWA): index.html, js/, css/, icons/, sw.js, manifest
 tools/      build, sync-android, check-links, serve, shots
 docs/       CHANGELOG, PRIVACY, TERMS, INSTALL, ROADMAP, store assets, screenshots
@@ -425,7 +428,7 @@ For the 0.2.7 structure, the map generated from the source is [docs/ANDROID-STRU
 
 1. **0.2.7 has not been through a device pass.** It is verified by build, signature, tests and renders.
 2. **The screenshots in `docs/screenshots/` are from 0.2.3** and need re-shooting.
-3. **The backup is device-bound**, so it is protection against an accidental delete, not against losing the phone.
+3. **The recovery key is the only way into a backup.** The file opens on any device, but only with that key; there is no key held on our side.
 4. **Service data was checked on 2026-12-25.** Official pages change; a figure here is a guide, not a guarantee.
 
 ## Licence

@@ -23,6 +23,7 @@ object Store {
     private const val PREF = "awraqi"
     private const val KEY_PAPERS = "papers"
     private const val KEY_LANG = "lang"
+    private const val KEY_RECOVERY = "recovery_key"
     private const val ALIAS = "awraqi_papers_key"
 
     private fun key(): SecretKey {
@@ -56,8 +57,24 @@ object Store {
         return String(cipher.doFinal(ct))
     }
 
-    /** نفس مفتاح التطبيق — بيستخدمه ملف النسخة الاحتياطية بس. */
-    internal fun backupKey(): SecretKey = key()
+    /**
+     * مفتاح الاستعادة: 32 بايت عشوائية، بيتولّد أول مرة، وبيتخزّن مشفّر بمفتاح الـKeystore.
+     * بيتعرض للمستخدم بصيغة مجموعات من ٤ حروف.
+     */
+    fun recoveryKey(ctx: Context): String {
+        val p = prefs(ctx)
+        val stored = p.getString(KEY_RECOVERY, null)
+        if (stored != null) {
+            val plain = runCatching { decrypt(stored) }.getOrNull()
+            if (!plain.isNullOrBlank()) return RecoveryKey.grouped(plain)
+        }
+        val fresh = RecoveryKey.generate()
+        p.edit().putString(KEY_RECOVERY, encrypt(fresh)).apply()
+        return RecoveryKey.grouped(fresh)
+    }
+
+    internal fun recoveryKeyChars(ctx: Context): CharArray =
+        RecoveryKey.normalize(recoveryKey(ctx)).toCharArray()
 
     fun prefs(ctx: Context) = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE)
 

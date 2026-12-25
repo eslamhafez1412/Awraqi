@@ -49,6 +49,11 @@ import java.io.File
 @Config(sdk = [33], qualifiers = "w411dp-h891dp")
 class RenderShotTest {
 
+    // مفتاح وهمي للرندر بس — مش مفتاح حد، ومش بيتخزّن في أي مكان.
+    private val STUB_KEY = com.eslam.awraqi.storage.RecoveryKey.grouped(
+        com.eslam.awraqi.storage.RecoveryKey.encode(ByteArray(32) { 0x2A })
+    )
+
     @Before
     fun loadData() {
         Repo.load(ApplicationProvider.getApplicationContext())
@@ -86,7 +91,7 @@ class RenderShotTest {
     }
 
     @Test
-    fun settingsAr() = render("settings-ar", rtl = true) { SettingsScreen("ar", {}, {}) }
+    fun settingsAr() = render("settings-ar", rtl = true) { SettingsScreen("ar", {}, {}, recoveryKeyOverride = STUB_KEY) }
 
     @Test
     fun papersEmptyAr() = render("papers-ar", rtl = true) { PapersScreen("ar", emptyList(), {}, {}, {}, {}) }
@@ -291,7 +296,7 @@ class RenderShotTest {
     }
 
     @Test
-    fun settingsEn() = render("settings-en", rtl = false) { SettingsScreen("en", {}, {}) }
+    fun settingsEn() = render("settings-en", rtl = false) { SettingsScreen("en", {}, {}, recoveryKeyOverride = STUB_KEY) }
 
     // ---- 0.2.6 screenshot set: screens that had no render before ----
 

@@ -6,6 +6,7 @@ import com.eslam.awraqi.*
 import com.eslam.awraqi.alerts.*
 import com.eslam.awraqi.storage.Store
 import com.eslam.awraqi.storage.Backup
+import com.eslam.awraqi.storage.RecoveryKey
 import com.eslam.awraqi.data.*
 import com.eslam.awraqi.theme.*
 
@@ -33,7 +34,12 @@ import androidx.compose.ui.unit.sp
 import androidx.work.*
 
 @Composable
-fun SettingsScreen(lang: String, onLang: (String) -> Unit, onPrivacy: () -> Unit) {
+fun SettingsScreen(
+    lang: String,
+    onLang: (String) -> Unit,
+    onPrivacy: () -> Unit,
+    recoveryKeyOverride: String? = null
+) {
     val ctx = LocalContext.current
     var alertsOn by remember { mutableStateOf(notificationsAllowed(ctx)) }
     var permDenied by remember { mutableStateOf(false) }
@@ -118,23 +124,26 @@ fun SettingsScreen(lang: String, onLang: (String) -> Unit, onPrivacy: () -> Unit
         Spacer(Modifier.height(10.dp))
         Section(S.t(lang, "backup")) {
             var msg by remember { mutableStateOf("") }
+            var pendingImportUri by remember { mutableStateOf<android.net.Uri?>(null) }
+            var showImport by remember { mutableStateOf(false) }
+
             val exportLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.CreateDocument("application/octet-stream")
             ) { uri ->
                 if (uri != null) {
                     msg = runCatching { Backup.exportTo(ctx, uri, Store.load(ctx)) }
-                        .fold({ S.t(lang, "backupExportDone", it) }, { S.t(lang, "backupError") })
+                        .fold({ S.t(lang, "backupExportDone", it) }, { backupErrorText(lang, it) })
                 }
             }
             val importLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.OpenDocument()
             ) { uri ->
                 if (uri != null) {
-                    msg = runCatching { Backup.importFrom(ctx, uri) }
-                        .fold({ S.t(lang, "backupImportDone", it.added) }, { S.t(lang, "backupError") })
+                    pendingImportUri = uri
+                    showImport = true
                 }
             }
-            Text(S.t(lang, "backupHint"), fontSize = 11.sp, color = Muted)
+            Text(S.t(lang, "backupHint"), fontSize = 11.sp, lineHeight = 17.sp, color = Muted)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
@@ -148,6 +157,23 @@ fun SettingsScreen(lang: String, onLang: (String) -> Unit, onPrivacy: () -> Unit
             if (msg.isNotBlank()) {
                 Spacer(Modifier.height(4.dp))
                 Text(msg, fontSize = 11.sp, color = TealDark)
+            }
+            Spacer(Modifier.height(8.dp))
+            RecoveryKeyRow(lang, recoveryKeyOverride)
+            if (showImport) {
+                RecoveryKeyDialog(
+                    lang = lang,
+                    onDismiss = { showImport = false; pendingImportUri = null },
+                    onConfirm = { typed ->
+                        val uri = pendingImportUri
+                        showImport = false
+                        pendingImportUri = null
+                        if (uri != null) {
+                            msg = runCatching { Backup.importFrom(ctx, uri, typed) }
+                                .fold({ S.t(lang, "backupImportDone", it.added) }, { backupErrorText(lang, it) })
+                        }
+                    }
+                )
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -221,3 +247,77 @@ fun SettingsScreen(lang: String, onLang: (String) -> Unit, onPrivacy: () -> Unit
 }
 
 /* ===================== تفاصيل الخدمة ===================== */
+
+/** رسالة الخطأ في النسخة الاحتياطية بلغة الواجهة. */
+private fun backupErrorText(lang: String, e: Throwable): String = when (e) {
+    is Backup.WrongKey -> S.t(lang, "backupWrongKey")
+    is Backup.NotBackupFile -> S.t(lang, "backupNotFile")
+    is Backup.KeyTooShort -> S.t(lang, "backupKeyShort")
+    else -> S.t(lang, "backupError")
+}
+
+/** مفتاح الاستعادة معروض + زرار نسخ + تحذير إنه الطريقة الوحيدة لفتح النسخة على تليفون تاني. */
+@Composable
+private fun RecoveryKeyRow(lang: String, override: String? = null) {
+    val ctx = LocalContext.current
+    val key = remember {
+        override ?: runCatching { Store.recoveryKey(ctx) }.getOrDefault("")
+    }
+    if (key.isBlank()) return
+    var copied by remember { mutableStateOf(false) }
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    Column(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                S.t(lang, "recoveryKeyTitle"), fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                color = Ink, modifier = Modifier.weight(1f)
+            )
+            TextButton(onClick = {
+                clipboard.setText(androidx.compose.ui.text.AnnotatedString(RecoveryKey.normalize(key)))
+                copied = true
+            }) {
+                Text(
+                    if (copied) S.t(lang, "recoveryKeyCopied") else S.t(lang, "recoveryKeyCopy"),
+                    fontSize = 12.sp, color = Teal
+                )
+            }
+        }
+        Text(
+            key.split("-").chunked(4).joinToString("\n") { it.joinToString("-") },
+            fontSize = 12.sp, lineHeight = 19.sp, color = TealDark
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(S.t(lang, "recoveryKeyHint"), fontSize = 11.sp, lineHeight = 17.sp, color = Warn)
+    }
+}
+
+/** استيراد على أي جهاز: المستخدم بيكتب مفتاح الاستعادة. */
+@Composable
+private fun RecoveryKeyDialog(
+    lang: String,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit
+) {
+    var typed by remember { mutableStateOf("") }
+    val valid = RecoveryKey.isValid(typed)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(S.t(lang, "backupImportKeyTitle"), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Ink) },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = typed, onValueChange = { typed = it },
+                    label = { Text(S.t(lang, "backupImportKeyLabel"), fontSize = 12.sp) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(S.t(lang, "backupImportKeyHint"), fontSize = 11.sp, lineHeight = 17.sp, color = Muted)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(typed) }, enabled = valid) { Text(S.t(lang, "save")) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(S.t(lang, "cancel")) } }
+    )
+}

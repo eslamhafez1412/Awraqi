@@ -1,0 +1,19 @@
+{
+  "name": "awraqi",
+  "version": "0.2.0",
+  "private": true,
+  "description": "أوراقي - دليل عربي للخدمات الحكومية المصرية + متابعة صلاحية أوراقك (PWA تجريبي)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/data.test.mjs",
+    "serve": "node tools/serve.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "license": "GPL-3.0-only",
+  "author": "Eslam Hafez",
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "wrangler": "^3.114.17"
+  }
+}
