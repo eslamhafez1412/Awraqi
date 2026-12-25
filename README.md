@@ -9,6 +9,10 @@
 
 [English](#english) · [العربية](#عربي)
 
+**[⬇️ نزّل أوراقي 0.2.6 (APK)](https://github.com/eslamhafez1412/awraqi/releases/tag/v0.2.6)**
+
+`SHA-256 06045c3396b463bcb6edc041b2505c051aeb26a4aa1f188673b52aae8ea8ff90`
+
 <img src="docs/store/feature-graphic-1024x500.png" alt="Awraqi — أوراقي" width="100%">
 
 | | |
