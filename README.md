@@ -23,6 +23,22 @@
 
 ---
 
+## خرائط المعمار — Architecture maps
+
+[![نظرة عامة على المعمار](docs/diagrams/awraqi-architecture-overview-en.jpg)](docs/diagrams/awraqi-architecture-overview-en.jpg)
+
+نظرة عامة على المعمار: من شاشة الدخول لحد الشاشات، وكل حاجة بتشتغل على الجهاز.
+
+[![طبقات المعمار](docs/diagrams/awraqi-architecture-layers-ar.jpg)](docs/diagrams/awraqi-architecture-layers-ar.jpg)
+
+طبقات التطبيق: العرض، والحالة، والمنطق، والبيانات، والتخزين، ونظام أندرويد، بنفس ترتيب الكود.
+
+[![مسارات البناء والبيانات والإشعارات](docs/diagrams/awraqi-paths-ar.jpg)](docs/diagrams/awraqi-paths-ar.jpg)
+
+المسارات الثلاثة: البناء، والبيانات، والإشعارات، من أول خطوة لآخرها.
+
+---
+
 ## فهرس الحزمة — Package index
 
 | الملف | إيه فيه |
