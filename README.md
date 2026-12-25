@@ -9,7 +9,7 @@
 
 [English](#english) · [العربية](#عربي)
 
-**[⬇️ نزّل أوراقي 0.2.6 (APK)](https://github.com/eslamhafez1412/Awraqi/releases/tag/v0.2.6)**
+**[⬇️ نزّل أوراقي (APK)](https://github.com/eslamhafez1412/Awraqi/releases)**
 
 **[سياسة الخصوصية — Privacy](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html)**
 
