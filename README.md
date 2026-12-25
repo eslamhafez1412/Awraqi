@@ -221,12 +221,32 @@ tools/                      build.mjs · sync-android.mjs · check-links.mjs · 
 scripts/deploy.mjs          نشر الويب على Cloudflare Pages
 tests/data.test.mjs         اختبار بيانات الخدمات
 assets/                     ملفات المصدر (لوجو)
-docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INSTALL · ROADMAP · store · screenshots
+docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INSTALL · ROADMAP · store · screenshots · diagrams
 ```
 
 التفصيل الكامل لكل ملف وسطره: [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
 
-## ١٥) بصراحة — حدود النسخة دي
+## ١٥) خرائط المعمار
+
+الخرائط دي من صاحب المشروع، وبتوصف بنية **0.2.6**، وسايبينها زي ما هي.
+
+[![نظرة عامة على المعمار](docs/diagrams/awraqi-architecture-overview-en.jpg)](docs/diagrams/awraqi-architecture-overview-en.jpg)
+
+نظرة عامة على المعمار: من شاشة الدخول لحد الشاشات، وكل حاجة بتشتغل على الجهاز.
+
+[![طبقات المعمار](docs/diagrams/awraqi-architecture-layers-ar.jpg)](docs/diagrams/awraqi-architecture-layers-ar.jpg)
+
+طبقات التطبيق: العرض، والحالة، والمنطق، والبيانات، والتخزين، ونظام أندرويد، بنفس ترتيب الكود.
+
+[![مسارات البناء والبيانات والإشعارات](docs/diagrams/awraqi-paths-ar.jpg)](docs/diagrams/awraqi-paths-ar.jpg)
+
+المسارات الثلاثة: البناء، والبيانات، والإشعارات، من أول خطوة لآخرها.
+
+> الخرائط التلاتة دي بتوصف تخطيط **0.2.6**. الخريطة المولّدة من كود 0.2.7 موجودة في [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
+
+---
+
+## ١٦) بصراحة — حدود النسخة دي
 
 1. **مفيش تجربة على جهاز لـ0.2.7.** التحقق بالبناء والتوقيع والاختبارات والرسم، مش بتجربة على تليفون.
 2. **الصور في `docs/screenshots/` من 0.2.3** (قبل الوضع الليلي والكالندر) ومحتاجة تتحدّث.
@@ -234,7 +254,7 @@ docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INS
 4. **النسخة الاحتياطية مربوطة بالجهاز** (المفتاح في الـKeystore)، فمش بديل عن نسخة تقدر ترجعها على تليفون جديد.
 5. **بيانات الخدمات اتأكدت في 2026-12-25**، والصفحات الرسمية بتتغير — الرقم دليل مش ضمان.
 
-## ١٦) الترخيص
+## ١٧) الترخيص
 
 GNU GPL v3.0 — الكود مفتوح، والنسخ المشتقة بتفضل تحت نفس الترخيص مع ذكر المصدر. © 2026 Eslam Hafez. بيانات الخدمات مجمّعة من صفحات حكومية منشورة، وكل خدمة معاها مصدرها وتاريخه.
 
@@ -388,6 +408,18 @@ docs/       CHANGELOG, PRIVACY, TERMS, INSTALL, ROADMAP, store assets, screensho
 ```
 
 Full per-file map: [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
+
+## Architecture maps
+
+These three are the owner's own maps. They describe the **0.2.6** layout and are kept as they are.
+
+[![Architecture overview](docs/diagrams/awraqi-architecture-overview-en.jpg)](docs/diagrams/awraqi-architecture-overview-en.jpg)
+
+[![Architecture layers](docs/diagrams/awraqi-architecture-layers-ar.jpg)](docs/diagrams/awraqi-architecture-layers-ar.jpg)
+
+[![Build, data and notification paths](docs/diagrams/awraqi-paths-ar.jpg)](docs/diagrams/awraqi-paths-ar.jpg)
+
+For the 0.2.7 structure, the map generated from the source is [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
 
 ## Honest limits
 
