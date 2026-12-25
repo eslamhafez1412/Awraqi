@@ -1,6 +1,6 @@
 # أوراقي — Awraqi
 
-![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![min android](docs/badges/min-android.svg) ![target android](docs/badges/target-android.svg) ![no internet](docs/badges/no-internet.svg) ![offline](docs/badges/offline.svg)
+![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![release](docs/badges/release.svg) ![version](docs/badges/version.svg) ![apk size](docs/badges/size.svg) ![min android](docs/badges/min-android.svg) ![target android](docs/badges/target-android.svg) ![no internet](docs/badges/no-internet.svg) ![offline](docs/badges/offline.svg)
 
 **تطبيق أندرويد لأوراقك الحكومية المصرية: ٤٤ خدمة بمستنداتها ورسومها ومدتها ومكانها، ومتابعة صلاحية أوراقك بتنبيه قبل ما تنتهي. من غير حساب، من غير خادم، ومن غير صلاحية إنترنت.**
 
@@ -15,7 +15,7 @@
 | **المنصة** | أندرويد 8.0+ (API 26+) · هدف 35 (أندرويد 15) |
 | **الإنترنت** | مفيش صلاحية `INTERNET` أصلًا — التطبيق مش قادر يتصل بالنت |
 | **الإصدار في الكود** | 0.2.7 (versionCode 11) |
-| **تنزيل الـAPK** | من [صفحة Releases](https://github.com/eslamhafez1412/Awraqi/releases) |
+| **تنزيل الـAPK** | [Awraqi 0.2.7](https://github.com/eslamhafez1412/Awraqi/releases/tag/v0.2.7) — 2,173,731 بايت |
 | **الترخيص** | [GNU GPL v3](LICENSE) |
 | **الخصوصية** | [docs/PRIVACY.md](docs/PRIVACY.md) · [صفحة منشورة](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html) |
 
