@@ -31,9 +31,13 @@
 
 | أوراقي | الخدمات | تفاصيل الخدمة | الإعدادات |
 | --- | --- | --- | --- |
-| [![أوراقي](docs/screenshots/01-papers-ar.png)](docs/screenshots/01-papers-ar.png) | [![الخدمات](docs/screenshots/02-services-ar.png)](docs/screenshots/02-services-ar.png) | [![تفاصيل الخدمة](docs/screenshots/04-detail-ar.png)](docs/screenshots/04-detail-ar.png) | [![الإعدادات](docs/screenshots/07-settings-ar.png)](docs/screenshots/07-settings-ar.png) |
+| [![أوراقي](docs/screenshots/papers-ar-day.png)](docs/screenshots/papers-ar-day.png) | [![الخدمات](docs/screenshots/services-ar-day.png)](docs/screenshots/services-ar-day.png) | [![تفاصيل الخدمة](docs/screenshots/detail-ar-day.png)](docs/screenshots/detail-ar-day.png) | [![الإعدادات](docs/screenshots/settings-ar-day.png)](docs/screenshots/settings-ar-day.png) |
 
-الصور كلها في [docs/screenshots/](docs/screenshots/) — ١٣ صورة لـ0.2.7 (عربي/إنجليزي، نهاري/ليلي)، والصور القديمة من 0.2.3 محفوظة في `docs/screenshots/archive-0.2.3/`.
+| أوراقي بالوضع الليلي | الإعدادات بالوضع الليلي |
+| --- | --- |
+| [![أوراقي ليلي](docs/screenshots/papers-ar-night.png)](docs/screenshots/papers-ar-night.png) | [![الإعدادات ليلي](docs/screenshots/settings-ar-night.png)](docs/screenshots/settings-ar-night.png) |
+
+الصور كلها في [docs/screenshots/](docs/screenshots/) — ٣٢ صورة لـ0.2.7: ٨ شاشات، عربي وإنجليزي، نهاري وليلي. **ودي مش صور من تليفون**: مرسومة من كود الواجهة نفسه باختبارات الرسم. الصور القديمة من 0.2.3 محفوظة في `docs/screenshots/archive-0.2.3/`.
 
 | الشاشة | بتعمل إيه | إزاي توصلها |
 | --- | --- | --- |
@@ -272,7 +276,7 @@ docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INS
 ## ١٦) بصراحة — حدود النسخة دي
 
 1. **مفيش تجربة على جهاز لـ0.2.7.** التحقق بالبناء والتوقيع والاختبارات والرسم، مش بتجربة على تليفون.
-2. **الصور في `docs/screenshots/` من 0.2.3** (قبل الوضع الليلي والكالندر) ومحتاجة تتحدّث.
+2. **الصور مرسومة من الكود، مش متصوّرة من جهاز.** ٣٢ صورة لـ0.2.7 (٨ شاشات، عربي/إنجليزي، نهاري/ليلي) باختبارات الرسم، فمفيش صورة من تليفون حقيقي في الريبو.
 3. **«آخر مراجعة» فاضي في الـ٤٤ خدمة**، والواجهة بتقول «غير مُراجَع» بصراحة.
 4. **مفتاح الاسترجاع مسؤوليتك:** الملف بيفتح بأي تليفون، بس بمفتاح الاسترجاع بس. مفيش مفتاح احتياطي عندنا.
 5. **بيانات الخدمات اتأكدت في 2026-12-25**، والصفحات الرسمية بتتغير — الرقم دليل مش ضمان.
@@ -293,9 +297,13 @@ Pick an Egyptian government service and get **the documents it needs, its fee, i
 
 | Papers | Services | Service detail | Settings |
 | --- | --- | --- | --- |
-| [![Papers](docs/screenshots/01-papers-ar.png)](docs/screenshots/01-papers-ar.png) | [![Services](docs/screenshots/02-services-ar.png)](docs/screenshots/02-services-ar.png) | [![Service detail](docs/screenshots/04-detail-ar.png)](docs/screenshots/04-detail-ar.png) | [![Settings](docs/screenshots/07-settings-ar.png)](docs/screenshots/07-settings-ar.png) |
+| [![Papers](docs/screenshots/papers-en-day.png)](docs/screenshots/papers-en-day.png) | [![Services](docs/screenshots/services-en-day.png)](docs/screenshots/services-en-day.png) | [![Service detail](docs/screenshots/detail-en-day.png)](docs/screenshots/detail-en-day.png) | [![Settings](docs/screenshots/settings-en-day.png)](docs/screenshots/settings-en-day.png) |
 
-The full set is in [docs/screenshots/](docs/screenshots/): 13 images of 0.2.7 in Arabic and English, light and night; the older 0.2.3 JPGs are kept in `docs/screenshots/archive-0.2.3/`.
+| Papers, night | Settings, night |
+| --- | --- |
+| [![Papers night](docs/screenshots/papers-en-night.png)](docs/screenshots/papers-en-night.png) | [![Settings night](docs/screenshots/settings-en-night.png)](docs/screenshots/settings-en-night.png) |
+
+The full set is in [docs/screenshots/](docs/screenshots/): 32 images of 0.2.7, 8 screens in Arabic and English, light and night. **They are not photographs of a device**: they are rendered from the app's own Compose code by the render tests. The older 0.2.3 JPGs are kept in `docs/screenshots/archive-0.2.3/`.
 
 | Screen | What it does |
 | --- | --- |
@@ -467,7 +475,7 @@ The `AWRAQI-BACKUP-2` flow: papers encrypted with the device key, export derives
 ## Honest limits
 
 1. **0.2.7 has not been through a device pass.** It is verified by build, signature, tests and renders.
-2. **The screenshots in `docs/screenshots/` are from 0.2.3** and need re-shooting.
+2. **The screenshots are rendered from the code, not captured on a device.** 32 images of 0.2.7 (8 screens, Arabic and English, light and night) come from the render tests, so the repo holds no photograph of a real phone.
 3. **The recovery key is the only way into a backup.** The file opens on any device, but only with that key; there is no key held on our side.
 4. **Service data was checked on 2026-12-25.** Official pages change; a figure here is a guide, not a guarantee.
 
