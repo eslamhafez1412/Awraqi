@@ -1,0 +1,22 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.zip
+
+# Signing — never commit
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.p12
+*.pem
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+captures/

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="159" height="20" role="img" aria-label="license: GPL-3.0">
+  <rect width="159" height="20" rx="3" fill="#555"/>
+  <rect x="110" width="49" height="20" rx="3" fill="#2f6f4f"/>
+  <rect x="110" width="4" height="20" fill="#2f6f4f"/>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="55" y="14" text-anchor="middle">license</text>
+    <text x="134" y="14" text-anchor="middle">GPL-3.0</text>
+  </g>
+</svg>
