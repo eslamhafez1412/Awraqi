@@ -247,6 +247,20 @@ docs/                       التوثيق: CHANGELOG · PRIVACY · TERMS · INS
 
 > الخرائط التلاتة دي بتوصف تخطيط **0.2.6**. الخريطة المولّدة من كود 0.2.7 موجودة في [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
 
+### خرائط 0.2.7 (مرسومة من الكود)
+
+[![خريطة المستودع 0.2.7](docs/diagrams/awraqi-0.2.7-tree.svg)](docs/diagrams/awraqi-0.2.7-tree.svg)
+
+خريطة المستودع كما هو الآن: `android/` و`src/` و`tools/` و`scripts/` و`tests/` و`assets/` و`docs/` و`.github/`.
+
+[![طبقات التطبيق 0.2.7](docs/diagrams/awraqi-0.2.7-layers.svg)](docs/diagrams/awraqi-0.2.7-layers.svg)
+
+طبقات التطبيق كما هي في الكود: الشاشات في `ui/`، وفوقها `data/` و`storage/`، وجنبهم `alerts/` و`theme/` و`util/` ونظام أندرويد.
+
+[![مسار النسخة الاحتياطية 0.2.7](docs/diagrams/awraqi-0.2.7-backup.svg)](docs/diagrams/awraqi-0.2.7-backup.svg)
+
+مسار النسخة الاحتياطية `AWRAQI-BACKUP-2`: الأوراق مشفّرة بمفتاح الجهاز، والتصدير بيشتق مفتاح AES-256 من مفتاح الاسترجاع ومِلح لكل ملف بـPBKDF2، والملف بيفتح على تليفون تاني بنفس المفتاح.
+
 ---
 
 ## ١٦) بصراحة — حدود النسخة دي
@@ -423,6 +437,20 @@ These three are the owner's own maps. They describe the **0.2.6** layout and are
 [![Build, data and notification paths](docs/diagrams/awraqi-paths-ar.jpg)](docs/diagrams/awraqi-paths-ar.jpg)
 
 For the 0.2.7 structure, the map generated from the source is [docs/ANDROID-STRUCTURE.md](docs/ANDROID-STRUCTURE.md).
+
+### 0.2.7 maps (drawn from the code)
+
+[![Repository map 0.2.7](docs/diagrams/awraqi-0.2.7-tree.svg)](docs/diagrams/awraqi-0.2.7-tree.svg)
+
+The repository as it is now: `android/`, `src/`, `tools/`, `scripts/`, `tests/`, `assets/`, `docs/`, `.github/`.
+
+[![Layer map 0.2.7](docs/diagrams/awraqi-0.2.7-layers.svg)](docs/diagrams/awraqi-0.2.7-layers.svg)
+
+The app's layers as the code has them: screens in `ui/`, `data/` and `storage/` beneath them, with `alerts/`, `theme/`, `util/` and the Android platform alongside.
+
+[![Backup flow 0.2.7](docs/diagrams/awraqi-0.2.7-backup.svg)](docs/diagrams/awraqi-0.2.7-backup.svg)
+
+The `AWRAQI-BACKUP-2` flow: papers encrypted with the device key, export derives an AES-256 key from the recovery key and a per-file salt with PBKDF2, and the file opens on another device with that key.
 
 ## Honest limits
 
