@@ -9,7 +9,9 @@
 
 [English](#english) · [العربية](#عربي)
 
-**[⬇️ نزّل أوراقي 0.2.6 (APK)](https://github.com/eslamhafez1412/awraqi/releases/tag/v0.2.6)**
+**[⬇️ نزّل أوراقي 0.2.6 (APK)](https://github.com/eslamhafez1412/Awraqi/releases/tag/v0.2.6)**
+
+**[سياسة الخصوصية — Privacy](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html)**
 
 `SHA-256 06045c3396b463bcb6edc041b2505c051aeb26a4aa1f188673b52aae8ea8ff90`
 
@@ -58,7 +60,7 @@
 | [CHANGELOG.md](docs/CHANGELOG.md) | سجل التغييرات |
 | [LICENSE](LICENSE) | GNU GPL v3.0 كامل |
 | [screenshots/](docs/screenshots/) | ٦ صور من تليفون المستخدم (من 0.2.3) |
-| [Releases](https://github.com/eslamhafez1412/awraqi/releases) | ملف الـAPK بيتنزّل من هنا (مفيش APK في المستودع نفسه) |
+| [Releases](https://github.com/eslamhafez1412/Awraqi/releases) | ملف الـAPK بيتنزّل من هنا (مفيش APK في المستودع نفسه) |
 | [SHA256SUMS.txt](docs/SHA256SUMS.txt) | بصمة الـAPK |
 
 ---

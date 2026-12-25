@@ -3,7 +3,7 @@
 Developer: Eslam Hafez  
 Package: `com.eslam.awraqi`  
 License: GNU GPL v3  
-Privacy Policy: https://github.com/eslamhafez1412/awraqi/blob/main/docs/PRIVACY.md  
+Privacy Policy: https://github.com/eslamhafez1412/Awraqi/blob/main/docs/PRIVACY.md  
 Privacy contact: eeslamhafez@gmail.com  
 Version: 0.2.6 (versionCode 10)
 
@@ -103,4 +103,4 @@ The app requests six permissions, all for local reminders. None of them is used 
 **Not requested, on purpose:** `INTERNET`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`, contacts, location, camera, microphone, SMS, phone state.
 
 ## 5) Privacy Policy link for Play Console
-https://github.com/eslamhafez1412/awraqi/blob/main/docs/PRIVACY.md
+https://github.com/eslamhafez1412/Awraqi/blob/main/docs/PRIVACY.md
