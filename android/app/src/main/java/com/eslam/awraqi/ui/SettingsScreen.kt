@@ -222,6 +222,24 @@ fun SettingsScreen(
             }
         }
         Spacer(Modifier.height(10.dp))
+        Section(S.t(lang, "updates")) {
+            Text(S.t(lang, "updatesHint"), fontSize = 11.sp, color = Muted)
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = {
+                    runCatching {
+                        ctx.startActivity(
+                            android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://github.com/eslamhafez1412/Awraqi/releases/latest")
+                            )
+                        )
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Teal, contentColor = OnTeal)
+            ) { Text(S.t(lang, "updateOpen"), fontWeight = FontWeight.Bold) }
+        }
+        Spacer(Modifier.height(10.dp))
         Section(S.t(lang, "privacy")) {
             Text(S.t(lang, "privacyBody"), fontSize = 12.sp, color = Ink)
             Spacer(Modifier.height(6.dp))

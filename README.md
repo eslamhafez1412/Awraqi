@@ -2,7 +2,7 @@
 
 ![license](docs/badges/license.svg) ![platform](docs/badges/platform.svg) ![kotlin](docs/badges/kotlin.svg) ![release](docs/badges/release.svg) ![version](docs/badges/version.svg) ![apk size](docs/badges/size.svg) ![min android](docs/badges/min-android.svg) ![target android](docs/badges/target-android.svg) ![no internet](docs/badges/no-internet.svg) ![offline](docs/badges/offline.svg)
 
-**تطبيق أندرويد لأوراقك الحكومية المصرية: ٤٤ خدمة بمستنداتها ورسومها ومدتها ومكانها، ومتابعة صلاحية أوراقك بتنبيه قبل ما تنتهي. من غير حساب، من غير خادم، ومن غير صلاحية إنترنت.**
+**تطبيق أندرويد لأوراقك الحكومية المصرية: ٤٤ خدمة بمستنداتها ورسومها ومدتها ومكانها، ومتابعة صلاحية أوراقك بتنبيه قبل ما تنتهي. من غير حساب، من غير خادم، ومفيش صلاحية إنترنت أصلًا؛ لينك التحديثات يفتح متصفحك من الإعدادات.**
 
 [English](#english) · [عربي](#عربي)
 
@@ -13,9 +13,9 @@
 | **المطوّر** | Eslam Hafez |
 | **معرّف الحزمة** | `com.eslam.awraqi` |
 | **المنصة** | أندرويد 8.0+ (API 26+) · هدف 35 (أندرويد 15) |
-| **الإنترنت** | مفيش صلاحية `INTERNET` أصلًا — التطبيق مش قادر يتصل بالنت |
-| **الإصدار في الكود** | 0.2.8 (versionCode 12) |
-| **تنزيل الـAPK** | [Awraqi 0.2.7](https://github.com/eslamhafez1412/Awraqi/releases/tag/v0.2.7) — 2,173,731 بايت |
+| **الإنترنت** | مفيش صلاحية `INTERNET` أصلًا — لينك التحديثات يفتح متصفحك |
+| **الإصدار في الكود** | 0.2.9 (versionCode 13) |
+| **تنزيل الـAPK** | [Awraqi 0.2.9](https://github.com/eslamhafez1412/Awraqi/releases/tag/v0.2.9) |
 | **الترخيص** | [GNU GPL v3](LICENSE) |
 | **الخصوصية** | [docs/PRIVACY.md](docs/PRIVACY.md) · [صفحة منشورة](https://eslamhafez1412.github.io/Awraqi/docs/PRIVACY.html) |
 
@@ -88,7 +88,7 @@
 
 ## ٨) الخصوصية
 
-- **مفيش جمع بيانات، مفيش حسابات، مفيش تتبع، مفيش إعلانات، ومفيش صلاحية إنترنت.**
+- **مفيش جمع بيانات، مفيش حسابات، مفيش تتبع، مفيش إعلانات، ومفيش صلاحية إنترنت أصلًا؛ لينك التحديثات يفتح متصفحك من الإعدادات.**
 - **سياسة خصوصية كاملة جوه التطبيق** بـ١٢ قسم بالعربي والإنجليزي، بتتقرا أوفلاين من الإعدادات أو من شاشة «قبل ما تبدأ»، وفي آخرها لينك الصفحة المنشورة على الويب.
 - **شاشة أول تشغيل** بتشرح الخصوصية والأذون الخمسة قبل الموافقة، والموافقة بتتحفظ على الجهاز.
 
@@ -102,7 +102,7 @@
 | `FOREGROUND_SERVICE` | الفحص اليومي يخلص من غير ما يتقطع |
 | `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | صلاحية داخلية للتطبيق، مش بتوصل لتطبيق تاني |
 
-**مفيش `INTERNET`.** و`ACCESS_NETWORK_STATE` اللي كانت جاية من مكتبة `WorkManager` اتشالت من المانيفست المدموج بـ`tools:node="remove"` — مفيش أي كود بيستخدمها. اللينكات الرسمية بتفتح في المتصفح بتاعك، والمتصفح هو اللي بيتصل.
+**مفيش `INTERNET`.** لينك «التحديثات» في الإعدادات يفتح صفحة أحدث إصدار في متصفحك؛ مفيش أي بيانات بتغادر جهازك. `ACCESS_NETWORK_STATE` اللي كانت جاية من مكتبة `WorkManager` لسه متشالة من المانيفست المدموج بـ`tools:node="remove"`. اللينكات الرسمية بتفتح في المتصفح بتاعك، والمتصفح هو اللي بيتصل.
 
 ## ١٠) التخزين والتشفير
 
@@ -292,7 +292,7 @@ GNU GPL v3.0 — الكود مفتوح، والنسخ المشتقة بتفضل 
 
 ## What it does
 
-Pick an Egyptian government service and get **the documents it needs, its fee, its duration, where to go, and the link to its official page**. Log your own papers with their expiry dates and the app counts the days left and reminds you a month ahead. Everything stays on the device: no account, no server, no internet permission.
+Pick an Egyptian government service and get **the documents it needs, its fee, its duration, where to go, and the link to its official page**. Log your own papers with their expiry dates and the app counts the days left and reminds you a month ahead. Everything stays on the device: no account, no server, and there is no internet permission; the Updates link opens your browser.
 
 ## Screens
 
@@ -326,7 +326,7 @@ The full set is in [docs/screenshots/](docs/screenshots/): 32 images of 0.2.7, 8
 
 ## Permissions — five, no network
 
-`POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, and the app-internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. **No `INTERNET`** and no `ACCESS_NETWORK_STATE`. Official links open in your browser, and the browser makes the request.
+`POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, and the app-internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There is no `INTERNET` and no `ACCESS_NETWORK_STATE`; the Updates link opens your browser. Official links open in your browser, and the browser makes the request.
 
 ## Fees — what is verified and what is not
 

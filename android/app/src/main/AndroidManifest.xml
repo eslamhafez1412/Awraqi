@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- مفيش صلاحية INTERNET نهائيًا: التطبيق شغال أوفلاين بالكامل -->
+    <!-- مفيش صلاحية INTERNET نهائيًا: التطبيق شغال أوفلاين بالكامل. لينك التحديثات يفتح المتصفح الخارجي. -->
     <!-- إشعارات محلية بس: إذن الإشعارات (أندرويد ١٣+) عشان التنبيهات تظهر -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- WorkManager بيضيف ACCESS_NETWORK_STATE من مكتبته، وإحنا مش بنستخدم أي حاجة شبكة:
