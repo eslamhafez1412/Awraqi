@@ -116,6 +116,17 @@ fun App() {
             }
         ) { pad ->
             Column(Modifier.padding(pad)) {
+                if (Store.loadFailed) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFDECEA)),
+                        modifier = Modifier.fillMaxWidth().padding(12.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(S.t(lang, "loadFailedTitle"), fontWeight = FontWeight.Bold, color = Color(0xFF7A1F1F))
+                            Text(S.t(lang, "loadFailedBody"), color = Color(0xFF7A1F1F), fontSize = 13.sp)
+                        }
+                    }
+                }
                 AppHeader(
                     lang = lang,
                     unread = notices.count { !it.read },
@@ -159,11 +170,13 @@ fun App() {
                             }
                             key == "papers" -> PapersScreen(
                                 lang = lang, papers = papers,
-                                onAdd = { editing = null; showDialog = true },
-                                onEdit = { editing = it; showDialog = true },
+                                onAdd = { if (!Store.loadFailed) { editing = null; showDialog = true } },
+                                onEdit = { if (!Store.loadFailed) { editing = it; showDialog = true } },
                                 onDelete = { p ->
-                                    papers = papers.filterNot { it.id == p.id }
-                                    Store.save(ctx, papers)
+                                    if (!Store.loadFailed) {
+                                        papers = papers.filterNot { it.id == p.id }
+                                        Store.save(ctx, papers)
+                                    }
                                 },
                                 onService = { type ->
                                     val map = mapOf(
@@ -191,6 +204,7 @@ fun App() {
 
         if (showDialog) {
             PaperDialog(lang = lang, initial = editing, onDismiss = { showDialog = false }) { p ->
+                if (Store.loadFailed) { showDialog = false; return@PaperDialog }
                 papers = if (papers.any { it.id == p.id }) papers.map { if (it.id == p.id) p else it } else papers + p
                 Store.save(ctx, papers)
                 showDialog = false

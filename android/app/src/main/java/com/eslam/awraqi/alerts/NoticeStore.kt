@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.work.*
+import com.eslam.awraqi.util.daysText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -19,7 +20,10 @@ object NoticeStore {
 
     fun load(ctx: Context): MutableList<Notice> {
         val raw = Store.prefs(ctx).getString(KEY, null) ?: return mutableListOf()
-        val arr = runCatching { JSONArray(raw) }.getOrNull() ?: return mutableListOf()
+        // مشفرة AES-GCM زي الأوراق؛ النص الصريح القديم يُقرأ مرة ويُرحَّل عند الحفظ
+        val json = if (raw.trimStart().startsWith("[")) raw
+            else runCatching { Store.decrypt(raw) }.getOrNull() ?: return mutableListOf()
+        val arr = runCatching { JSONArray(json) }.getOrNull() ?: return mutableListOf()
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
             Notice(
@@ -39,29 +43,35 @@ object NoticeStore {
                     .put("read", n.read).put("paperId", n.paperId)
             )
         }
-        Store.prefs(ctx).edit().putString(KEY, arr.toString()).apply()
+        Store.prefs(ctx).edit().putString(KEY, Store.encrypt(arr.toString())).apply()
     }
 
     // يولّد الإشعارات من بيانات الجهاز نفسها (مفيش سيرفر ولا إنترنت)
     fun refresh(ctx: Context, papers: List<Paper>): MutableList<Notice> {
-        val existing = load(ctx)
-        val byId = existing.associateBy { it.id }.toMutableMap()
+        if (Store.loadFailed) return load(ctx)
+        val paperIds = papers.map { it.id }.toSet()
+        val existing = load(ctx).filter { it.paperId == null || it.paperId in paperIds }
+        // أحدث إشعار انتهاء واحد لكل ورقة؛ القديم بعدّادات أيام سابقة يُحذف
+        val byId = existing.groupBy { it.paperId ?: it.id }
+            .mapValues { (_, v) -> v.maxByOrNull { it.ts }!! }
+            .values.associateBy { it.id }.toMutableMap()
         val today = LocalDate.now()
         papers.forEach { p ->
             val expiry = runCatching { LocalDate.parse(p.expiry) }.getOrNull() ?: return@forEach
             val days = ChronoUnit.DAYS.between(today, expiry).toInt()
-            val label = typeLabel(p.type, "ar")
-            val labelEn = typeLabel(p.type, "en")
+            val label = p.label.ifBlank { typeLabel(p.type, "ar") }
+            val labelEn = p.label.ifBlank { typeLabel(p.type, "en") }
             if (days <= Alerts.DAYS_BEFORE) {
                 val id = "exp-${p.id}-$days"
                 if (!byId.containsKey(id)) {
+                    byId.values.removeAll { it.paperId == p.id }
                     val isExpired = days < 0
                     byId[id] = Notice(
                         id = id,
                         titleAr = if (isExpired) "$label — منتهية" else "$label — قربت تنتهي",
                         titleEn = if (isExpired) "$labelEn — expired" else "$labelEn — expiring soon",
-                        bodyAr = if (isExpired) "منتهية من ${-days} يوم. جدّدها." else "باقي $days يوم على الانتهاء.",
-                        bodyEn = if (isExpired) "Expired ${-days} days ago. Renew it." else "$days days left before expiry.",
+                        bodyAr = daysText("ar", days.toLong()) + if (isExpired) ". جدّدها." else ".",
+                        bodyEn = daysText("en", days.toLong()) + if (isExpired) ". Please renew it." else ".",
                         ts = System.currentTimeMillis(), read = false, paperId = p.id
                     )
                 }
