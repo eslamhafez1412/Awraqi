@@ -19,16 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
+        with:
+          packages: 'platform-tools'
       - name: Decode signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -38,7 +37,6 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
           chmod 600 "$KS"
           echo "AQ_KEYSTORE=$KS" >> "$GITHUB_ENV"
-
       - name: Build release APK
         env:
           AQ_STORE_PASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
@@ -48,14 +46,12 @@ jobs:
           set -euo pipefail
           cd android
           ./gradlew --no-daemon clean assembleRelease
-          APK=$(find android/app/build/outputs/apk/release -name '*-release.apk' | head -n1)
+          APK=$(find "$GITHUB_WORKSPACE/android/app/build/outputs/apk/release" -name '*-release.apk' | head -n1)
           echo "APK_PATH=$APK" >> "$GITHUB_ENV"
           sha256sum "$APK" > "$RUNNER_TEMP/apk.sha256"
-
       - name: Delete keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -63,7 +59,6 @@ jobs:
           path: |
             ${{ env.APK_PATH }}
             ${{ runner.temp }}/apk.sha256
-
       - name: Attach to GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
